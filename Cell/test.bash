@@ -1,0 +1,1 @@
+iverilog -o sim cell.v test.v && vvp sim

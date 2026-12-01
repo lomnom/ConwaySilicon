@@ -1,0 +1,1525 @@
+$date
+	Mon Nov 30 19:05:01 2026
+$end
+$version
+	Icarus Verilog
+$end
+$timescale
+	1s
+$end
+$scope module tb $end
+$var wire 8 ! fall [0:7] $end
+$var reg 8 " sand [0:7] $end
+$scope module fall_test_subject $end
+$var wire 8 # sand [7:0] $end
+$var wire 8 $ pass_6 [7:0] $end
+$var wire 8 % pass_5 [7:0] $end
+$var wire 8 & pass_4 [7:0] $end
+$var wire 8 ' pass_3 [7:0] $end
+$var wire 8 ( pass_2 [7:0] $end
+$var wire 8 ) pass_1 [7:0] $end
+$var wire 8 * fall [7:0] $end
+$scope module fall_1 $end
+$var wire 8 + sand [7:0] $end
+$var wire 8 , stay [7:0] $end
+$var wire 8 - fall [7:0] $end
+$scope module shifter $end
+$var wire 8 . sand [7:0] $end
+$var wire 8 / staying [7:0] $end
+$var wire 8 0 stay_c [7:0] $end
+$var wire 8 1 stay [7:0] $end
+$var wire 8 2 shifting [7:0] $end
+$var wire 8 3 shifted [7:0] $end
+$var wire 8 4 out [7:0] $end
+$scope module merger $end
+$var wire 8 5 B [7:0] $end
+$var wire 8 6 Y [7:0] $end
+$var wire 8 7 A [7:0] $end
+$scope begin gates[0] $end
+$var parameter 2 8 i $end
+$upscope $end
+$scope begin gates[1] $end
+$var parameter 2 9 i $end
+$upscope $end
+$scope begin gates[2] $end
+$var parameter 3 : i $end
+$upscope $end
+$scope begin gates[3] $end
+$var parameter 3 ; i $end
+$upscope $end
+$scope begin gates[4] $end
+$var parameter 4 < i $end
+$upscope $end
+$scope begin gates[5] $end
+$var parameter 4 = i $end
+$upscope $end
+$scope begin gates[6] $end
+$var parameter 4 > i $end
+$upscope $end
+$scope begin gates[7] $end
+$var parameter 4 ? i $end
+$upscope $end
+$upscope $end
+$scope module shift_finder $end
+$var wire 8 @ A [7:0] $end
+$var wire 8 A Y [7:0] $end
+$var wire 8 B B [7:0] $end
+$scope begin gates[0] $end
+$var parameter 2 C i $end
+$upscope $end
+$scope begin gates[1] $end
+$var parameter 2 D i $end
+$upscope $end
+$scope begin gates[2] $end
+$var parameter 3 E i $end
+$upscope $end
+$scope begin gates[3] $end
+$var parameter 3 F i $end
+$upscope $end
+$scope begin gates[4] $end
+$var parameter 4 G i $end
+$upscope $end
+$scope begin gates[5] $end
+$var parameter 4 H i $end
+$upscope $end
+$scope begin gates[6] $end
+$var parameter 4 I i $end
+$upscope $end
+$scope begin gates[7] $end
+$var parameter 4 J i $end
+$upscope $end
+$upscope $end
+$scope module stay_finder $end
+$var wire 8 K A [7:0] $end
+$var wire 8 L Y [7:0] $end
+$var wire 8 M B [7:0] $end
+$scope begin gates[0] $end
+$var parameter 2 N i $end
+$upscope $end
+$scope begin gates[1] $end
+$var parameter 2 O i $end
+$upscope $end
+$scope begin gates[2] $end
+$var parameter 3 P i $end
+$upscope $end
+$scope begin gates[3] $end
+$var parameter 3 Q i $end
+$upscope $end
+$scope begin gates[4] $end
+$var parameter 4 R i $end
+$upscope $end
+$scope begin gates[5] $end
+$var parameter 4 S i $end
+$upscope $end
+$scope begin gates[6] $end
+$var parameter 4 T i $end
+$upscope $end
+$scope begin gates[7] $end
+$var parameter 4 U i $end
+$upscope $end
+$upscope $end
+$scope module stay_inverter $end
+$var wire 8 V Y [7:0] $end
+$var wire 8 W A [7:0] $end
+$scope begin gates[0] $end
+$var parameter 2 X i $end
+$upscope $end
+$scope begin gates[1] $end
+$var parameter 2 Y i $end
+$upscope $end
+$scope begin gates[2] $end
+$var parameter 3 Z i $end
+$upscope $end
+$scope begin gates[3] $end
+$var parameter 3 [ i $end
+$upscope $end
+$scope begin gates[4] $end
+$var parameter 4 \ i $end
+$upscope $end
+$scope begin gates[5] $end
+$var parameter 4 ] i $end
+$upscope $end
+$scope begin gates[6] $end
+$var parameter 4 ^ i $end
+$upscope $end
+$scope begin gates[7] $end
+$var parameter 4 _ i $end
+$upscope $end
+$upscope $end
+$upscope $end
+$scope module stay_detector $end
+$var wire 8 ` sand [7:0] $end
+$var wire 8 a stay [7:0] $end
+$scope begin gates[2] $end
+$var parameter 3 b i $end
+$upscope $end
+$scope begin gates[3] $end
+$var parameter 3 c i $end
+$upscope $end
+$scope begin gates[4] $end
+$var parameter 4 d i $end
+$upscope $end
+$scope begin gates[5] $end
+$var parameter 4 e i $end
+$upscope $end
+$scope begin gates[6] $end
+$var parameter 4 f i $end
+$upscope $end
+$scope begin gates[7] $end
+$var parameter 4 g i $end
+$upscope $end
+$upscope $end
+$upscope $end
+$scope module fall_2 $end
+$var wire 8 h sand [7:0] $end
+$var wire 8 i stay [7:0] $end
+$var wire 8 j fall [7:0] $end
+$scope module shifter $end
+$var wire 8 k sand [7:0] $end
+$var wire 8 l staying [7:0] $end
+$var wire 8 m stay_c [7:0] $end
+$var wire 8 n stay [7:0] $end
+$var wire 8 o shifting [7:0] $end
+$var wire 8 p shifted [7:0] $end
+$var wire 8 q out [7:0] $end
+$scope module merger $end
+$var wire 8 r B [7:0] $end
+$var wire 8 s Y [7:0] $end
+$var wire 8 t A [7:0] $end
+$scope begin gates[0] $end
+$var parameter 2 u i $end
+$upscope $end
+$scope begin gates[1] $end
+$var parameter 2 v i $end
+$upscope $end
+$scope begin gates[2] $end
+$var parameter 3 w i $end
+$upscope $end
+$scope begin gates[3] $end
+$var parameter 3 x i $end
+$upscope $end
+$scope begin gates[4] $end
+$var parameter 4 y i $end
+$upscope $end
+$scope begin gates[5] $end
+$var parameter 4 z i $end
+$upscope $end
+$scope begin gates[6] $end
+$var parameter 4 { i $end
+$upscope $end
+$scope begin gates[7] $end
+$var parameter 4 | i $end
+$upscope $end
+$upscope $end
+$scope module shift_finder $end
+$var wire 8 } A [7:0] $end
+$var wire 8 ~ Y [7:0] $end
+$var wire 8 !" B [7:0] $end
+$scope begin gates[0] $end
+$var parameter 2 "" i $end
+$upscope $end
+$scope begin gates[1] $end
+$var parameter 2 #" i $end
+$upscope $end
+$scope begin gates[2] $end
+$var parameter 3 $" i $end
+$upscope $end
+$scope begin gates[3] $end
+$var parameter 3 %" i $end
+$upscope $end
+$scope begin gates[4] $end
+$var parameter 4 &" i $end
+$upscope $end
+$scope begin gates[5] $end
+$var parameter 4 '" i $end
+$upscope $end
+$scope begin gates[6] $end
+$var parameter 4 (" i $end
+$upscope $end
+$scope begin gates[7] $end
+$var parameter 4 )" i $end
+$upscope $end
+$upscope $end
+$scope module stay_finder $end
+$var wire 8 *" A [7:0] $end
+$var wire 8 +" Y [7:0] $end
+$var wire 8 ," B [7:0] $end
+$scope begin gates[0] $end
+$var parameter 2 -" i $end
+$upscope $end
+$scope begin gates[1] $end
+$var parameter 2 ." i $end
+$upscope $end
+$scope begin gates[2] $end
+$var parameter 3 /" i $end
+$upscope $end
+$scope begin gates[3] $end
+$var parameter 3 0" i $end
+$upscope $end
+$scope begin gates[4] $end
+$var parameter 4 1" i $end
+$upscope $end
+$scope begin gates[5] $end
+$var parameter 4 2" i $end
+$upscope $end
+$scope begin gates[6] $end
+$var parameter 4 3" i $end
+$upscope $end
+$scope begin gates[7] $end
+$var parameter 4 4" i $end
+$upscope $end
+$upscope $end
+$scope module stay_inverter $end
+$var wire 8 5" Y [7:0] $end
+$var wire 8 6" A [7:0] $end
+$scope begin gates[0] $end
+$var parameter 2 7" i $end
+$upscope $end
+$scope begin gates[1] $end
+$var parameter 2 8" i $end
+$upscope $end
+$scope begin gates[2] $end
+$var parameter 3 9" i $end
+$upscope $end
+$scope begin gates[3] $end
+$var parameter 3 :" i $end
+$upscope $end
+$scope begin gates[4] $end
+$var parameter 4 ;" i $end
+$upscope $end
+$scope begin gates[5] $end
+$var parameter 4 <" i $end
+$upscope $end
+$scope begin gates[6] $end
+$var parameter 4 =" i $end
+$upscope $end
+$scope begin gates[7] $end
+$var parameter 4 >" i $end
+$upscope $end
+$upscope $end
+$upscope $end
+$scope module stay_detector $end
+$var wire 8 ?" sand [7:0] $end
+$var wire 8 @" stay [7:0] $end
+$scope begin gates[2] $end
+$var parameter 3 A" i $end
+$upscope $end
+$scope begin gates[3] $end
+$var parameter 3 B" i $end
+$upscope $end
+$scope begin gates[4] $end
+$var parameter 4 C" i $end
+$upscope $end
+$scope begin gates[5] $end
+$var parameter 4 D" i $end
+$upscope $end
+$scope begin gates[6] $end
+$var parameter 4 E" i $end
+$upscope $end
+$scope begin gates[7] $end
+$var parameter 4 F" i $end
+$upscope $end
+$upscope $end
+$upscope $end
+$scope module fall_3 $end
+$var wire 8 G" sand [7:0] $end
+$var wire 8 H" stay [7:0] $end
+$var wire 8 I" fall [7:0] $end
+$scope module shifter $end
+$var wire 8 J" sand [7:0] $end
+$var wire 8 K" staying [7:0] $end
+$var wire 8 L" stay_c [7:0] $end
+$var wire 8 M" stay [7:0] $end
+$var wire 8 N" shifting [7:0] $end
+$var wire 8 O" shifted [7:0] $end
+$var wire 8 P" out [7:0] $end
+$scope module merger $end
+$var wire 8 Q" B [7:0] $end
+$var wire 8 R" Y [7:0] $end
+$var wire 8 S" A [7:0] $end
+$scope begin gates[0] $end
+$var parameter 2 T" i $end
+$upscope $end
+$scope begin gates[1] $end
+$var parameter 2 U" i $end
+$upscope $end
+$scope begin gates[2] $end
+$var parameter 3 V" i $end
+$upscope $end
+$scope begin gates[3] $end
+$var parameter 3 W" i $end
+$upscope $end
+$scope begin gates[4] $end
+$var parameter 4 X" i $end
+$upscope $end
+$scope begin gates[5] $end
+$var parameter 4 Y" i $end
+$upscope $end
+$scope begin gates[6] $end
+$var parameter 4 Z" i $end
+$upscope $end
+$scope begin gates[7] $end
+$var parameter 4 [" i $end
+$upscope $end
+$upscope $end
+$scope module shift_finder $end
+$var wire 8 \" A [7:0] $end
+$var wire 8 ]" Y [7:0] $end
+$var wire 8 ^" B [7:0] $end
+$scope begin gates[0] $end
+$var parameter 2 _" i $end
+$upscope $end
+$scope begin gates[1] $end
+$var parameter 2 `" i $end
+$upscope $end
+$scope begin gates[2] $end
+$var parameter 3 a" i $end
+$upscope $end
+$scope begin gates[3] $end
+$var parameter 3 b" i $end
+$upscope $end
+$scope begin gates[4] $end
+$var parameter 4 c" i $end
+$upscope $end
+$scope begin gates[5] $end
+$var parameter 4 d" i $end
+$upscope $end
+$scope begin gates[6] $end
+$var parameter 4 e" i $end
+$upscope $end
+$scope begin gates[7] $end
+$var parameter 4 f" i $end
+$upscope $end
+$upscope $end
+$scope module stay_finder $end
+$var wire 8 g" A [7:0] $end
+$var wire 8 h" Y [7:0] $end
+$var wire 8 i" B [7:0] $end
+$scope begin gates[0] $end
+$var parameter 2 j" i $end
+$upscope $end
+$scope begin gates[1] $end
+$var parameter 2 k" i $end
+$upscope $end
+$scope begin gates[2] $end
+$var parameter 3 l" i $end
+$upscope $end
+$scope begin gates[3] $end
+$var parameter 3 m" i $end
+$upscope $end
+$scope begin gates[4] $end
+$var parameter 4 n" i $end
+$upscope $end
+$scope begin gates[5] $end
+$var parameter 4 o" i $end
+$upscope $end
+$scope begin gates[6] $end
+$var parameter 4 p" i $end
+$upscope $end
+$scope begin gates[7] $end
+$var parameter 4 q" i $end
+$upscope $end
+$upscope $end
+$scope module stay_inverter $end
+$var wire 8 r" Y [7:0] $end
+$var wire 8 s" A [7:0] $end
+$scope begin gates[0] $end
+$var parameter 2 t" i $end
+$upscope $end
+$scope begin gates[1] $end
+$var parameter 2 u" i $end
+$upscope $end
+$scope begin gates[2] $end
+$var parameter 3 v" i $end
+$upscope $end
+$scope begin gates[3] $end
+$var parameter 3 w" i $end
+$upscope $end
+$scope begin gates[4] $end
+$var parameter 4 x" i $end
+$upscope $end
+$scope begin gates[5] $end
+$var parameter 4 y" i $end
+$upscope $end
+$scope begin gates[6] $end
+$var parameter 4 z" i $end
+$upscope $end
+$scope begin gates[7] $end
+$var parameter 4 {" i $end
+$upscope $end
+$upscope $end
+$upscope $end
+$scope module stay_detector $end
+$var wire 8 |" sand [7:0] $end
+$var wire 8 }" stay [7:0] $end
+$scope begin gates[2] $end
+$var parameter 3 ~" i $end
+$upscope $end
+$scope begin gates[3] $end
+$var parameter 3 !# i $end
+$upscope $end
+$scope begin gates[4] $end
+$var parameter 4 "# i $end
+$upscope $end
+$scope begin gates[5] $end
+$var parameter 4 ## i $end
+$upscope $end
+$scope begin gates[6] $end
+$var parameter 4 $# i $end
+$upscope $end
+$scope begin gates[7] $end
+$var parameter 4 %# i $end
+$upscope $end
+$upscope $end
+$upscope $end
+$scope module fall_4 $end
+$var wire 8 &# sand [7:0] $end
+$var wire 8 '# stay [7:0] $end
+$var wire 8 (# fall [7:0] $end
+$scope module shifter $end
+$var wire 8 )# sand [7:0] $end
+$var wire 8 *# staying [7:0] $end
+$var wire 8 +# stay_c [7:0] $end
+$var wire 8 ,# stay [7:0] $end
+$var wire 8 -# shifting [7:0] $end
+$var wire 8 .# shifted [7:0] $end
+$var wire 8 /# out [7:0] $end
+$scope module merger $end
+$var wire 8 0# B [7:0] $end
+$var wire 8 1# Y [7:0] $end
+$var wire 8 2# A [7:0] $end
+$scope begin gates[0] $end
+$var parameter 2 3# i $end
+$upscope $end
+$scope begin gates[1] $end
+$var parameter 2 4# i $end
+$upscope $end
+$scope begin gates[2] $end
+$var parameter 3 5# i $end
+$upscope $end
+$scope begin gates[3] $end
+$var parameter 3 6# i $end
+$upscope $end
+$scope begin gates[4] $end
+$var parameter 4 7# i $end
+$upscope $end
+$scope begin gates[5] $end
+$var parameter 4 8# i $end
+$upscope $end
+$scope begin gates[6] $end
+$var parameter 4 9# i $end
+$upscope $end
+$scope begin gates[7] $end
+$var parameter 4 :# i $end
+$upscope $end
+$upscope $end
+$scope module shift_finder $end
+$var wire 8 ;# A [7:0] $end
+$var wire 8 <# Y [7:0] $end
+$var wire 8 =# B [7:0] $end
+$scope begin gates[0] $end
+$var parameter 2 ># i $end
+$upscope $end
+$scope begin gates[1] $end
+$var parameter 2 ?# i $end
+$upscope $end
+$scope begin gates[2] $end
+$var parameter 3 @# i $end
+$upscope $end
+$scope begin gates[3] $end
+$var parameter 3 A# i $end
+$upscope $end
+$scope begin gates[4] $end
+$var parameter 4 B# i $end
+$upscope $end
+$scope begin gates[5] $end
+$var parameter 4 C# i $end
+$upscope $end
+$scope begin gates[6] $end
+$var parameter 4 D# i $end
+$upscope $end
+$scope begin gates[7] $end
+$var parameter 4 E# i $end
+$upscope $end
+$upscope $end
+$scope module stay_finder $end
+$var wire 8 F# A [7:0] $end
+$var wire 8 G# Y [7:0] $end
+$var wire 8 H# B [7:0] $end
+$scope begin gates[0] $end
+$var parameter 2 I# i $end
+$upscope $end
+$scope begin gates[1] $end
+$var parameter 2 J# i $end
+$upscope $end
+$scope begin gates[2] $end
+$var parameter 3 K# i $end
+$upscope $end
+$scope begin gates[3] $end
+$var parameter 3 L# i $end
+$upscope $end
+$scope begin gates[4] $end
+$var parameter 4 M# i $end
+$upscope $end
+$scope begin gates[5] $end
+$var parameter 4 N# i $end
+$upscope $end
+$scope begin gates[6] $end
+$var parameter 4 O# i $end
+$upscope $end
+$scope begin gates[7] $end
+$var parameter 4 P# i $end
+$upscope $end
+$upscope $end
+$scope module stay_inverter $end
+$var wire 8 Q# Y [7:0] $end
+$var wire 8 R# A [7:0] $end
+$scope begin gates[0] $end
+$var parameter 2 S# i $end
+$upscope $end
+$scope begin gates[1] $end
+$var parameter 2 T# i $end
+$upscope $end
+$scope begin gates[2] $end
+$var parameter 3 U# i $end
+$upscope $end
+$scope begin gates[3] $end
+$var parameter 3 V# i $end
+$upscope $end
+$scope begin gates[4] $end
+$var parameter 4 W# i $end
+$upscope $end
+$scope begin gates[5] $end
+$var parameter 4 X# i $end
+$upscope $end
+$scope begin gates[6] $end
+$var parameter 4 Y# i $end
+$upscope $end
+$scope begin gates[7] $end
+$var parameter 4 Z# i $end
+$upscope $end
+$upscope $end
+$upscope $end
+$scope module stay_detector $end
+$var wire 8 [# sand [7:0] $end
+$var wire 8 \# stay [7:0] $end
+$scope begin gates[2] $end
+$var parameter 3 ]# i $end
+$upscope $end
+$scope begin gates[3] $end
+$var parameter 3 ^# i $end
+$upscope $end
+$scope begin gates[4] $end
+$var parameter 4 _# i $end
+$upscope $end
+$scope begin gates[5] $end
+$var parameter 4 `# i $end
+$upscope $end
+$scope begin gates[6] $end
+$var parameter 4 a# i $end
+$upscope $end
+$scope begin gates[7] $end
+$var parameter 4 b# i $end
+$upscope $end
+$upscope $end
+$upscope $end
+$scope module fall_5 $end
+$var wire 8 c# sand [7:0] $end
+$var wire 8 d# stay [7:0] $end
+$var wire 8 e# fall [7:0] $end
+$scope module shifter $end
+$var wire 8 f# sand [7:0] $end
+$var wire 8 g# staying [7:0] $end
+$var wire 8 h# stay_c [7:0] $end
+$var wire 8 i# stay [7:0] $end
+$var wire 8 j# shifting [7:0] $end
+$var wire 8 k# shifted [7:0] $end
+$var wire 8 l# out [7:0] $end
+$scope module merger $end
+$var wire 8 m# B [7:0] $end
+$var wire 8 n# Y [7:0] $end
+$var wire 8 o# A [7:0] $end
+$scope begin gates[0] $end
+$var parameter 2 p# i $end
+$upscope $end
+$scope begin gates[1] $end
+$var parameter 2 q# i $end
+$upscope $end
+$scope begin gates[2] $end
+$var parameter 3 r# i $end
+$upscope $end
+$scope begin gates[3] $end
+$var parameter 3 s# i $end
+$upscope $end
+$scope begin gates[4] $end
+$var parameter 4 t# i $end
+$upscope $end
+$scope begin gates[5] $end
+$var parameter 4 u# i $end
+$upscope $end
+$scope begin gates[6] $end
+$var parameter 4 v# i $end
+$upscope $end
+$scope begin gates[7] $end
+$var parameter 4 w# i $end
+$upscope $end
+$upscope $end
+$scope module shift_finder $end
+$var wire 8 x# A [7:0] $end
+$var wire 8 y# Y [7:0] $end
+$var wire 8 z# B [7:0] $end
+$scope begin gates[0] $end
+$var parameter 2 {# i $end
+$upscope $end
+$scope begin gates[1] $end
+$var parameter 2 |# i $end
+$upscope $end
+$scope begin gates[2] $end
+$var parameter 3 }# i $end
+$upscope $end
+$scope begin gates[3] $end
+$var parameter 3 ~# i $end
+$upscope $end
+$scope begin gates[4] $end
+$var parameter 4 !$ i $end
+$upscope $end
+$scope begin gates[5] $end
+$var parameter 4 "$ i $end
+$upscope $end
+$scope begin gates[6] $end
+$var parameter 4 #$ i $end
+$upscope $end
+$scope begin gates[7] $end
+$var parameter 4 $$ i $end
+$upscope $end
+$upscope $end
+$scope module stay_finder $end
+$var wire 8 %$ A [7:0] $end
+$var wire 8 &$ Y [7:0] $end
+$var wire 8 '$ B [7:0] $end
+$scope begin gates[0] $end
+$var parameter 2 ($ i $end
+$upscope $end
+$scope begin gates[1] $end
+$var parameter 2 )$ i $end
+$upscope $end
+$scope begin gates[2] $end
+$var parameter 3 *$ i $end
+$upscope $end
+$scope begin gates[3] $end
+$var parameter 3 +$ i $end
+$upscope $end
+$scope begin gates[4] $end
+$var parameter 4 ,$ i $end
+$upscope $end
+$scope begin gates[5] $end
+$var parameter 4 -$ i $end
+$upscope $end
+$scope begin gates[6] $end
+$var parameter 4 .$ i $end
+$upscope $end
+$scope begin gates[7] $end
+$var parameter 4 /$ i $end
+$upscope $end
+$upscope $end
+$scope module stay_inverter $end
+$var wire 8 0$ Y [7:0] $end
+$var wire 8 1$ A [7:0] $end
+$scope begin gates[0] $end
+$var parameter 2 2$ i $end
+$upscope $end
+$scope begin gates[1] $end
+$var parameter 2 3$ i $end
+$upscope $end
+$scope begin gates[2] $end
+$var parameter 3 4$ i $end
+$upscope $end
+$scope begin gates[3] $end
+$var parameter 3 5$ i $end
+$upscope $end
+$scope begin gates[4] $end
+$var parameter 4 6$ i $end
+$upscope $end
+$scope begin gates[5] $end
+$var parameter 4 7$ i $end
+$upscope $end
+$scope begin gates[6] $end
+$var parameter 4 8$ i $end
+$upscope $end
+$scope begin gates[7] $end
+$var parameter 4 9$ i $end
+$upscope $end
+$upscope $end
+$upscope $end
+$scope module stay_detector $end
+$var wire 8 :$ sand [7:0] $end
+$var wire 8 ;$ stay [7:0] $end
+$scope begin gates[2] $end
+$var parameter 3 <$ i $end
+$upscope $end
+$scope begin gates[3] $end
+$var parameter 3 =$ i $end
+$upscope $end
+$scope begin gates[4] $end
+$var parameter 4 >$ i $end
+$upscope $end
+$scope begin gates[5] $end
+$var parameter 4 ?$ i $end
+$upscope $end
+$scope begin gates[6] $end
+$var parameter 4 @$ i $end
+$upscope $end
+$scope begin gates[7] $end
+$var parameter 4 A$ i $end
+$upscope $end
+$upscope $end
+$upscope $end
+$scope module fall_6 $end
+$var wire 8 B$ sand [7:0] $end
+$var wire 8 C$ stay [7:0] $end
+$var wire 8 D$ fall [7:0] $end
+$scope module shifter $end
+$var wire 8 E$ sand [7:0] $end
+$var wire 8 F$ staying [7:0] $end
+$var wire 8 G$ stay_c [7:0] $end
+$var wire 8 H$ stay [7:0] $end
+$var wire 8 I$ shifting [7:0] $end
+$var wire 8 J$ shifted [7:0] $end
+$var wire 8 K$ out [7:0] $end
+$scope module merger $end
+$var wire 8 L$ B [7:0] $end
+$var wire 8 M$ Y [7:0] $end
+$var wire 8 N$ A [7:0] $end
+$scope begin gates[0] $end
+$var parameter 2 O$ i $end
+$upscope $end
+$scope begin gates[1] $end
+$var parameter 2 P$ i $end
+$upscope $end
+$scope begin gates[2] $end
+$var parameter 3 Q$ i $end
+$upscope $end
+$scope begin gates[3] $end
+$var parameter 3 R$ i $end
+$upscope $end
+$scope begin gates[4] $end
+$var parameter 4 S$ i $end
+$upscope $end
+$scope begin gates[5] $end
+$var parameter 4 T$ i $end
+$upscope $end
+$scope begin gates[6] $end
+$var parameter 4 U$ i $end
+$upscope $end
+$scope begin gates[7] $end
+$var parameter 4 V$ i $end
+$upscope $end
+$upscope $end
+$scope module shift_finder $end
+$var wire 8 W$ A [7:0] $end
+$var wire 8 X$ Y [7:0] $end
+$var wire 8 Y$ B [7:0] $end
+$scope begin gates[0] $end
+$var parameter 2 Z$ i $end
+$upscope $end
+$scope begin gates[1] $end
+$var parameter 2 [$ i $end
+$upscope $end
+$scope begin gates[2] $end
+$var parameter 3 \$ i $end
+$upscope $end
+$scope begin gates[3] $end
+$var parameter 3 ]$ i $end
+$upscope $end
+$scope begin gates[4] $end
+$var parameter 4 ^$ i $end
+$upscope $end
+$scope begin gates[5] $end
+$var parameter 4 _$ i $end
+$upscope $end
+$scope begin gates[6] $end
+$var parameter 4 `$ i $end
+$upscope $end
+$scope begin gates[7] $end
+$var parameter 4 a$ i $end
+$upscope $end
+$upscope $end
+$scope module stay_finder $end
+$var wire 8 b$ A [7:0] $end
+$var wire 8 c$ Y [7:0] $end
+$var wire 8 d$ B [7:0] $end
+$scope begin gates[0] $end
+$var parameter 2 e$ i $end
+$upscope $end
+$scope begin gates[1] $end
+$var parameter 2 f$ i $end
+$upscope $end
+$scope begin gates[2] $end
+$var parameter 3 g$ i $end
+$upscope $end
+$scope begin gates[3] $end
+$var parameter 3 h$ i $end
+$upscope $end
+$scope begin gates[4] $end
+$var parameter 4 i$ i $end
+$upscope $end
+$scope begin gates[5] $end
+$var parameter 4 j$ i $end
+$upscope $end
+$scope begin gates[6] $end
+$var parameter 4 k$ i $end
+$upscope $end
+$scope begin gates[7] $end
+$var parameter 4 l$ i $end
+$upscope $end
+$upscope $end
+$scope module stay_inverter $end
+$var wire 8 m$ Y [7:0] $end
+$var wire 8 n$ A [7:0] $end
+$scope begin gates[0] $end
+$var parameter 2 o$ i $end
+$upscope $end
+$scope begin gates[1] $end
+$var parameter 2 p$ i $end
+$upscope $end
+$scope begin gates[2] $end
+$var parameter 3 q$ i $end
+$upscope $end
+$scope begin gates[3] $end
+$var parameter 3 r$ i $end
+$upscope $end
+$scope begin gates[4] $end
+$var parameter 4 s$ i $end
+$upscope $end
+$scope begin gates[5] $end
+$var parameter 4 t$ i $end
+$upscope $end
+$scope begin gates[6] $end
+$var parameter 4 u$ i $end
+$upscope $end
+$scope begin gates[7] $end
+$var parameter 4 v$ i $end
+$upscope $end
+$upscope $end
+$upscope $end
+$scope module stay_detector $end
+$var wire 8 w$ sand [7:0] $end
+$var wire 8 x$ stay [7:0] $end
+$scope begin gates[2] $end
+$var parameter 3 y$ i $end
+$upscope $end
+$scope begin gates[3] $end
+$var parameter 3 z$ i $end
+$upscope $end
+$scope begin gates[4] $end
+$var parameter 4 {$ i $end
+$upscope $end
+$scope begin gates[5] $end
+$var parameter 4 |$ i $end
+$upscope $end
+$scope begin gates[6] $end
+$var parameter 4 }$ i $end
+$upscope $end
+$scope begin gates[7] $end
+$var parameter 4 ~$ i $end
+$upscope $end
+$upscope $end
+$upscope $end
+$scope module fall_7 $end
+$var wire 8 !% sand [7:0] $end
+$var wire 8 "% stay [7:0] $end
+$var wire 8 #% fall [7:0] $end
+$scope module shifter $end
+$var wire 8 $% sand [7:0] $end
+$var wire 8 %% staying [7:0] $end
+$var wire 8 &% stay_c [7:0] $end
+$var wire 8 '% stay [7:0] $end
+$var wire 8 (% shifting [7:0] $end
+$var wire 8 )% shifted [7:0] $end
+$var wire 8 *% out [7:0] $end
+$scope module merger $end
+$var wire 8 +% B [7:0] $end
+$var wire 8 ,% Y [7:0] $end
+$var wire 8 -% A [7:0] $end
+$scope begin gates[0] $end
+$var parameter 2 .% i $end
+$upscope $end
+$scope begin gates[1] $end
+$var parameter 2 /% i $end
+$upscope $end
+$scope begin gates[2] $end
+$var parameter 3 0% i $end
+$upscope $end
+$scope begin gates[3] $end
+$var parameter 3 1% i $end
+$upscope $end
+$scope begin gates[4] $end
+$var parameter 4 2% i $end
+$upscope $end
+$scope begin gates[5] $end
+$var parameter 4 3% i $end
+$upscope $end
+$scope begin gates[6] $end
+$var parameter 4 4% i $end
+$upscope $end
+$scope begin gates[7] $end
+$var parameter 4 5% i $end
+$upscope $end
+$upscope $end
+$scope module shift_finder $end
+$var wire 8 6% A [7:0] $end
+$var wire 8 7% Y [7:0] $end
+$var wire 8 8% B [7:0] $end
+$scope begin gates[0] $end
+$var parameter 2 9% i $end
+$upscope $end
+$scope begin gates[1] $end
+$var parameter 2 :% i $end
+$upscope $end
+$scope begin gates[2] $end
+$var parameter 3 ;% i $end
+$upscope $end
+$scope begin gates[3] $end
+$var parameter 3 <% i $end
+$upscope $end
+$scope begin gates[4] $end
+$var parameter 4 =% i $end
+$upscope $end
+$scope begin gates[5] $end
+$var parameter 4 >% i $end
+$upscope $end
+$scope begin gates[6] $end
+$var parameter 4 ?% i $end
+$upscope $end
+$scope begin gates[7] $end
+$var parameter 4 @% i $end
+$upscope $end
+$upscope $end
+$scope module stay_finder $end
+$var wire 8 A% A [7:0] $end
+$var wire 8 B% Y [7:0] $end
+$var wire 8 C% B [7:0] $end
+$scope begin gates[0] $end
+$var parameter 2 D% i $end
+$upscope $end
+$scope begin gates[1] $end
+$var parameter 2 E% i $end
+$upscope $end
+$scope begin gates[2] $end
+$var parameter 3 F% i $end
+$upscope $end
+$scope begin gates[3] $end
+$var parameter 3 G% i $end
+$upscope $end
+$scope begin gates[4] $end
+$var parameter 4 H% i $end
+$upscope $end
+$scope begin gates[5] $end
+$var parameter 4 I% i $end
+$upscope $end
+$scope begin gates[6] $end
+$var parameter 4 J% i $end
+$upscope $end
+$scope begin gates[7] $end
+$var parameter 4 K% i $end
+$upscope $end
+$upscope $end
+$scope module stay_inverter $end
+$var wire 8 L% Y [7:0] $end
+$var wire 8 M% A [7:0] $end
+$scope begin gates[0] $end
+$var parameter 2 N% i $end
+$upscope $end
+$scope begin gates[1] $end
+$var parameter 2 O% i $end
+$upscope $end
+$scope begin gates[2] $end
+$var parameter 3 P% i $end
+$upscope $end
+$scope begin gates[3] $end
+$var parameter 3 Q% i $end
+$upscope $end
+$scope begin gates[4] $end
+$var parameter 4 R% i $end
+$upscope $end
+$scope begin gates[5] $end
+$var parameter 4 S% i $end
+$upscope $end
+$scope begin gates[6] $end
+$var parameter 4 T% i $end
+$upscope $end
+$scope begin gates[7] $end
+$var parameter 4 U% i $end
+$upscope $end
+$upscope $end
+$upscope $end
+$scope module stay_detector $end
+$var wire 8 V% sand [7:0] $end
+$var wire 8 W% stay [7:0] $end
+$scope begin gates[2] $end
+$var parameter 3 X% i $end
+$upscope $end
+$scope begin gates[3] $end
+$var parameter 3 Y% i $end
+$upscope $end
+$scope begin gates[4] $end
+$var parameter 4 Z% i $end
+$upscope $end
+$scope begin gates[5] $end
+$var parameter 4 [% i $end
+$upscope $end
+$scope begin gates[6] $end
+$var parameter 4 \% i $end
+$upscope $end
+$scope begin gates[7] $end
+$var parameter 4 ]% i $end
+$upscope $end
+$upscope $end
+$upscope $end
+$upscope $end
+$upscope $end
+$enddefinitions $end
+$comment Show the parameter values. $end
+$dumpall
+b111 ]%
+b110 \%
+b101 [%
+b100 Z%
+b11 Y%
+b10 X%
+b111 U%
+b110 T%
+b101 S%
+b100 R%
+b11 Q%
+b10 P%
+b1 O%
+b0 N%
+b111 K%
+b110 J%
+b101 I%
+b100 H%
+b11 G%
+b10 F%
+b1 E%
+b0 D%
+b111 @%
+b110 ?%
+b101 >%
+b100 =%
+b11 <%
+b10 ;%
+b1 :%
+b0 9%
+b111 5%
+b110 4%
+b101 3%
+b100 2%
+b11 1%
+b10 0%
+b1 /%
+b0 .%
+b111 ~$
+b110 }$
+b101 |$
+b100 {$
+b11 z$
+b10 y$
+b111 v$
+b110 u$
+b101 t$
+b100 s$
+b11 r$
+b10 q$
+b1 p$
+b0 o$
+b111 l$
+b110 k$
+b101 j$
+b100 i$
+b11 h$
+b10 g$
+b1 f$
+b0 e$
+b111 a$
+b110 `$
+b101 _$
+b100 ^$
+b11 ]$
+b10 \$
+b1 [$
+b0 Z$
+b111 V$
+b110 U$
+b101 T$
+b100 S$
+b11 R$
+b10 Q$
+b1 P$
+b0 O$
+b111 A$
+b110 @$
+b101 ?$
+b100 >$
+b11 =$
+b10 <$
+b111 9$
+b110 8$
+b101 7$
+b100 6$
+b11 5$
+b10 4$
+b1 3$
+b0 2$
+b111 /$
+b110 .$
+b101 -$
+b100 ,$
+b11 +$
+b10 *$
+b1 )$
+b0 ($
+b111 $$
+b110 #$
+b101 "$
+b100 !$
+b11 ~#
+b10 }#
+b1 |#
+b0 {#
+b111 w#
+b110 v#
+b101 u#
+b100 t#
+b11 s#
+b10 r#
+b1 q#
+b0 p#
+b111 b#
+b110 a#
+b101 `#
+b100 _#
+b11 ^#
+b10 ]#
+b111 Z#
+b110 Y#
+b101 X#
+b100 W#
+b11 V#
+b10 U#
+b1 T#
+b0 S#
+b111 P#
+b110 O#
+b101 N#
+b100 M#
+b11 L#
+b10 K#
+b1 J#
+b0 I#
+b111 E#
+b110 D#
+b101 C#
+b100 B#
+b11 A#
+b10 @#
+b1 ?#
+b0 >#
+b111 :#
+b110 9#
+b101 8#
+b100 7#
+b11 6#
+b10 5#
+b1 4#
+b0 3#
+b111 %#
+b110 $#
+b101 ##
+b100 "#
+b11 !#
+b10 ~"
+b111 {"
+b110 z"
+b101 y"
+b100 x"
+b11 w"
+b10 v"
+b1 u"
+b0 t"
+b111 q"
+b110 p"
+b101 o"
+b100 n"
+b11 m"
+b10 l"
+b1 k"
+b0 j"
+b111 f"
+b110 e"
+b101 d"
+b100 c"
+b11 b"
+b10 a"
+b1 `"
+b0 _"
+b111 ["
+b110 Z"
+b101 Y"
+b100 X"
+b11 W"
+b10 V"
+b1 U"
+b0 T"
+b111 F"
+b110 E"
+b101 D"
+b100 C"
+b11 B"
+b10 A"
+b111 >"
+b110 ="
+b101 <"
+b100 ;"
+b11 :"
+b10 9"
+b1 8"
+b0 7"
+b111 4"
+b110 3"
+b101 2"
+b100 1"
+b11 0"
+b10 /"
+b1 ."
+b0 -"
+b111 )"
+b110 ("
+b101 '"
+b100 &"
+b11 %"
+b10 $"
+b1 #"
+b0 ""
+b111 |
+b110 {
+b101 z
+b100 y
+b11 x
+b10 w
+b1 v
+b0 u
+b111 g
+b110 f
+b101 e
+b100 d
+b11 c
+b10 b
+b111 _
+b110 ^
+b101 ]
+b100 \
+b11 [
+b10 Z
+b1 Y
+b0 X
+b111 U
+b110 T
+b101 S
+b100 R
+b11 Q
+b10 P
+b1 O
+b0 N
+b111 J
+b110 I
+b101 H
+b100 G
+b11 F
+b10 E
+b1 D
+b0 C
+b111 ?
+b110 >
+b101 =
+b100 <
+b11 ;
+b10 :
+b1 9
+b0 8
+$end
+#0
+$dumpvars
+b111111 W%
+b11111 V%
+b111111 M%
+b11000000 L%
+b111111 C%
+b11111 B%
+b11111 A%
+b11000000 8%
+b0 7%
+b11111 6%
+b11111 -%
+b11111 ,%
+b0 +%
+b11111 *%
+b0 )%
+b0 (%
+b111111 '%
+b11000000 &%
+b11111 %%
+b11111 $%
+b11111 #%
+b111111 "%
+b11111 !%
+b111111 x$
+b11111 w$
+b111111 n$
+b11000000 m$
+b111111 d$
+b11111 c$
+b11111 b$
+b11000000 Y$
+b0 X$
+b11111 W$
+b11111 N$
+b11111 M$
+b0 L$
+b11111 K$
+b0 J$
+b0 I$
+b111111 H$
+b11000000 G$
+b11111 F$
+b11111 E$
+b11111 D$
+b111111 C$
+b11111 B$
+b111111 ;$
+b11111 :$
+b111111 1$
+b11000000 0$
+b111111 '$
+b11111 &$
+b11111 %$
+b11000000 z#
+b0 y#
+b11111 x#
+b11111 o#
+b11111 n#
+b0 m#
+b11111 l#
+b0 k#
+b0 j#
+b111111 i#
+b11000000 h#
+b11111 g#
+b11111 f#
+b11111 e#
+b111111 d#
+b11111 c#
+b111111 \#
+b11111 [#
+b111111 R#
+b11000000 Q#
+b111111 H#
+b11111 G#
+b11111 F#
+b11000000 =#
+b0 <#
+b11111 ;#
+b11111 2#
+b11111 1#
+b0 0#
+b11111 /#
+b0 .#
+b0 -#
+b111111 ,#
+b11000000 +#
+b11111 *#
+b11111 )#
+b11111 (#
+b111111 '#
+b11111 &#
+b1111 }"
+b110111 |"
+b1111 s"
+b11110000 r"
+b1111 i"
+b111 h"
+b110111 g"
+b11110000 ^"
+b110000 ]"
+b110111 \"
+b111 S"
+b11111 R"
+b11000 Q"
+b11111 P"
+b11000 O"
+b110000 N"
+b1111 M"
+b11110000 L"
+b111 K"
+b110111 J"
+b11111 I"
+b1111 H"
+b110111 G"
+b111 @"
+b1101011 ?"
+b111 6"
+b11111000 5"
+b111 ,"
+b11 +"
+b1101011 *"
+b11111000 !"
+b1101000 ~
+b1101011 }
+b11 t
+b110111 s
+b110100 r
+b110111 q
+b110100 p
+b1101000 o
+b111 n
+b11111000 m
+b11 l
+b1101011 k
+b110111 j
+b111 i
+b1101011 h
+b111 a
+b11010011 `
+b111 W
+b11111000 V
+b111 M
+b11 L
+b11010011 K
+b11111000 B
+b11010000 A
+b11010011 @
+b11 7
+b1101011 6
+b1101000 5
+b1101011 4
+b1101000 3
+b11010000 2
+b111 1
+b11111000 0
+b11 /
+b11010011 .
+b1101011 -
+b111 ,
+b11010011 +
+b11111 *
+b1101011 )
+b110111 (
+b11111 '
+b11111 &
+b11111 %
+b11111 $
+b11010011 #
+b11010011 "
+b11111 !
+$end
+#5

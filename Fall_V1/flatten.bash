@@ -1,0 +1,1 @@
+yosys -p 'read_verilog fallingsand.v; hierarchy -top Fall; synth -top Fall -flatten; abc -g simple; clean; write_verilog -noattr -noexpr flattened.v'

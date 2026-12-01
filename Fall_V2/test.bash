@@ -1,0 +1,1 @@
+iverilog -o sim fallingsand.v test.v && vvp sim

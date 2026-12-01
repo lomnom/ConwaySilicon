@@ -1,0 +1,1 @@
+yosys -p "read_verilog flattened.v; proc; opt; show -format svg -prefix schematic"
