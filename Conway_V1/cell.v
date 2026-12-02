@@ -46,7 +46,7 @@ module Cell(
     end
 endmodule
 
-
+// Not tested! Too many gates, need to consider alternative design.
 module CellSquare #(
     parameter N = 8,
     // Number of bits needed to specify a coordinate. clog2(x) = ceil(log2(x))
