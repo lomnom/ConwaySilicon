@@ -1,5 +1,5 @@
 $date
-	Tue Dec  1 19:19:20 2026
+	Tue Dec  1 22:29:53 2026
 $end
 $version
 	Icarus Verilog
@@ -15,7 +15,7 @@ $scope module cell_test_subject $end
 $var wire 8 $ neighbours [7:0] $end
 $var wire 1 ! next $end
 $var wire 1 # state $end
-$var wire 3 % count [2:0] $end
+$var wire 4 % count [3:0] $end
 $upscope $end
 $upscope $end
 $enddefinitions $end
@@ -47,3 +47,7 @@ b101 %
 b1111001 "
 b1111001 $
 #4
+b111 %
+b1111111 "
+b1111111 $
+#5

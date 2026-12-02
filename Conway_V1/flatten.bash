@@ -1,0 +1,1 @@
+yosys -p 'read_verilog cell.v; hierarchy -top CellSquare; synth -top CellSquare -flatten; abc -g simple; clean; write_verilog -noattr -noexpr flattened.v'

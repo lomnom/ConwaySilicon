@@ -3,7 +3,7 @@ module tb;
     reg [0:7] neighbours;
     wire next;
 
-    Cell cell_test_subject(state, neighbours, next);
+    NextState cell_test_subject(state, neighbours, next);
 
     initial begin
         $dumpfile("wave.vcd");
@@ -26,6 +26,11 @@ module tb;
 
         state = 1'b1;
         neighbours = 8'b1111001;
+        #1;
+        $display("state = %b, neighbours = %b, next = %b", state, neighbours, next);
+
+        state = 1'b1;
+        neighbours = 8'b1111111;
         #1;
         $display("state = %b, neighbours = %b, next = %b", state, neighbours, next);
 
