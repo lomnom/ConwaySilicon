@@ -57,8 +57,6 @@ endmodule
 
 module Square #(
     parameter N = 8,
-    // Number of bits needed to specify a coordinate. clog2(x) = ceil(log2(x))
-    parameter BIT_WIDTH = $clog2(N) 
 )(
     input reset,
     input clock,
@@ -113,19 +111,15 @@ module Square #(
     assign ptr_up = {ptr_y[0], ptr_y[N-1:1]};
     wire [N-1:0] ptr_down;
     assign ptr_down = {ptr_y[N-2:0], ptr_y[N-1]};
-    wire [N-1:0]] ptr_left;
+    wire [N-1:0] ptr_left;
     assign ptr_left = {ptr_x[0], ptr_x[N-1:1]};
     wire [N-1:0] ptr_right;
     assign ptr_right = {ptr_x[N-2:0], ptr_x[N-1]};
 
     wire [N-1:0] ptr_x_next;
+    assign ptr_x_next = ptr_right;
     wire [N-1:0] ptr_y_next;
-    always @(*) begin
-        ptr_x_next <= ptr_right;
-        if (ptr_x == {1'b1, {(N-1){1'b1}}} ) begin
-            ptr_y_next <= ptr_down;
-        end
-    end
+    assign ptr_y_next = (ptr_x == {1'b1, {(N-1){1'b0}}} ) ? ptr_down : ptr_y;
 
     /*
     This chip walks through every coordinate in the N by N square of cells one by one,
@@ -146,13 +140,12 @@ module Square #(
 
             reg [7:0] ptr_x_curr;
             reg [7:0] ptr_y_curr;
-            reg write_enable_curr;
-            reg to_write_curr;
             wire value_output_curr;
             Wired to the current memory bank
+            write_enable = 0 here and to_write is not exposed.
 
-            If state == S_FRESH, ptr_x_curr, ptr_y_curr, write_enable_curr, to_write_curr
-            do not control the memory. Instead, the external inputs x_select, y_select, write_enable 
+            If state == S_FRESH, ptr_x_curr, ptr_y_curr do not control the memory. 
+            Instead, the external inputs x_select, y_select, write_enable 
             and to_write control it. Open being 1 corresponds to state == S_FRESH.
             External interface: x_select, y_select, write_enable, to_write, open
 
@@ -175,17 +168,16 @@ module Square #(
     /*
     Pointers that specify the memory operation on the bank with
     the current state & wire to support it.
+    As we only need to read, write_enable is always false and we do not need to_write.
     */
     reg [N-1:0] ptr_x_curr;
     reg [N-1:0] ptr_y_curr;
-    reg write_enable_curr;
-    reg to_write_curr;
     wire value_output_curr;
 
     /*
     Pointers that specify the memory operation on the bank with
     the state being built.
-    Here, write_enable is always true and we do not need value_output.
+    As we only need to write, write_enable is always true and we do not need value_output.
     */
     reg [N-1:0] ptr_x_build;
     reg [N-1:0] ptr_y_build;
@@ -207,7 +199,7 @@ module Square #(
     } = open ? {
         x_select, y_select, write_enable, to_write // --------> FROM EXTERNAL INTERFACE
     } : {
-        ptr_x_curr, ptr_y_curr, write_enable_curr, to_write_curr
+        ptr_x_curr, ptr_y_curr, 1'b0, 1'b0
     };
 
     // Bank 1
@@ -216,11 +208,11 @@ module Square #(
     wire write_enable_1;
     wire to_write_1;
     wire value_output_1;
-    SquareMemory memory_1(x_select_1, y_select_1, write_enable_1, to_write_1, value_output_1);
+    SquareMemory #(.N(N)) memory_1(x_select_1, y_select_1, write_enable_1, to_write_1, value_output_1);
     assign {
         x_select_1, y_select_1, write_enable_1, to_write_1
     } = !swapped ? {
-        ptr_x_curr, ptr_y_curr, write_enable_curr, to_write_curr
+        mem_x_curr, mem_y_curr, mem_enable_curr, mem_to_write_curr 
     } : {
         ptr_x_build, ptr_y_build, 1'b1, to_write_build
     };
@@ -231,11 +223,11 @@ module Square #(
     wire write_enable_2;
     wire to_write_2;
     wire value_output_2;
-    SquareMemory memory_2(x_select_2, y_select_2, write_enable_2, to_write_2, value_output_2);
+    SquareMemory #(.N(N)) memory_2(x_select_2, y_select_2, write_enable_2, to_write_2, value_output_2);
     assign {
         x_select_2, y_select_2, write_enable_2, to_write_2
     } = swapped ? {
-        ptr_x_curr, ptr_y_curr, write_enable_curr, to_write_curr
+        mem_x_curr, mem_y_curr, mem_enable_curr, mem_to_write_curr 
     } : {
         ptr_x_build, ptr_y_build, 1'b1, to_write_build
     };
@@ -337,19 +329,11 @@ module Square #(
     localparam S_N8 = 11'b01000000000;
     localparam S_COMMIT = 11'b10000000000;
 
-    wire [10:0] state_after;
-    always @(*) begin
-        if (reset_scheduled)
-            state_after <= 1'b1;
-        else if (state == S_COMMIT) begin
-            if (loopback_fresh) 
-                state_after <= S_FRESH;
-            else
-                state_after <= S_N1;
-        end
-        else 
-            state_after <= (state << 1);
-    end
+    wire [10:0] state_after = reset_scheduled ? S_RESET : (
+        state == S_COMMIT ? (
+            loopback_fresh ? S_FRESH : S_N1
+        ) : (state << 1)
+    );
 
     /* ------------
         STATE MACHINE
@@ -374,8 +358,6 @@ module Square #(
 
         reg [7:0] ptr_x_curr;   ^
         reg [7:0] ptr_y_curr;   ^
-        reg write_enable_curr;  ^
-        reg to_write_curr;      ^
         wire value_output_curr;
 
         reg [7:0] ptr_x_build;  v
@@ -412,8 +394,8 @@ module Square #(
                 reset_scheduled <= 1'b0;
 
                 // Initialise pointer to (0, 0)
-                ptr_x <= {N{1'b0}};
-                ptr_y <= {N{1'b0}};
+                ptr_x <= {{(N-1){1'b0}}, 1'b1};
+                ptr_y <= {{(N-1){1'b0}}, 1'b1};
 
                 // Initialise swapped
                 swapped <= 1'b0;
@@ -473,6 +455,7 @@ module Square #(
                 // It also then increments the currently selected cell, and arranges for
                 // a subsequent fresh if the new selection is (0, 0) (indicating that the
                 // current generation has finished computation).
+                // It also resets the neighbour counter for the next cell.
 
                 ptr_x_curr <= ptr_x; 
                 ptr_y_curr <= ptr_y;
@@ -523,9 +506,12 @@ module Square #(
                 // Arrange fresh if needed
                 if (ptr_x_next == {{(N-1){1'b0}}, 1'b1} &&
                     ptr_y_next == {{(N-1){1'b0}}, 1'b1}) 
-                    loopback_fresh <= 0;    
-                else
                     loopback_fresh <= 1;
+                else
+                    loopback_fresh <= 0;
+
+                // Reset neighbour counter for next cell.
+                neighbours <= 4'b0000;
             end
         endcase
     end
