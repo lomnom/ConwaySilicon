@@ -2,8 +2,14 @@ import cocotb
 from cocotb.triggers import Timer, RisingEdge
 from cocotb.clock import Clock
 
+# NOTE: This environment is realistic in not having truly simultaneous
+# value changes inputs, thus latches need to be set in multiple stages 
+# to guarantee the same result no matter what order the assigns 
+# happen within a stage.
+
 async def read_square(chip, N: int = 8) -> list[list[int]]:
     """Over N*N ns, read the entire square[x][y]."""
+    assert chip.open.value == 1
     result = []
     for x in range(N):
         column = []
@@ -17,15 +23,16 @@ async def read_square(chip, N: int = 8) -> list[list[int]]:
     return result
 
 async def write_square(chip, square: list[list[int]], N: int = 8):
-    """Over N*N + 1 ns, write the entire square[x][y]."""
+    """Over N*N*3 + 1 ns, write the entire square[x][y]."""
+    assert chip.open.value == 1
     for x in range(N):
         for y in range(N):
             chip.write_enable.value = 0
+            await Timer(1, unit="ns")
             chip.x_select.value = 1 << x
             chip.y_select.value = 1 << y
-            await Timer(1, unit="ns")
-
             chip.to_write.value = square[x][y]
+            await Timer(1, unit="ns")
             chip.write_enable.value = 1
             await Timer(1, unit="ns")
 
@@ -110,6 +117,29 @@ async def test_chip(chip):
     print("Square has been written. Reading it out...")
     square = await read_square(chip)
     print("Readout: ")
+    display_square(square)
+
+    # Simulating four generations
+    print("Simulating four generations (reaching fresh means one generation is complete.)")
+    
+    await RisingEdge(chip.open)
+    square = await read_square(chip)
+    print("Readout of generation #1: ")
+    display_square(square)
+
+    await RisingEdge(chip.open)
+    square = await read_square(chip)
+    print("Readout of generation #2: ")
+    display_square(square)
+
+    await RisingEdge(chip.open)
+    square = await read_square(chip)
+    print("Readout of generation #3: ")
+    display_square(square)
+
+    await RisingEdge(chip.open)
+    square = await read_square(chip)
+    print("Readout of generation #4: ")
     display_square(square)
 
     print("Test end", "-"*60)

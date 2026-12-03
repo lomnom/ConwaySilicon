@@ -72,6 +72,7 @@ module Square #(
     // open is set to 1 at the positive edge of state = fresh.
     // Indicates that current state can be accessed during the current clock cycle.
     // Note that open is set to 1 during (fresh_start, n1_start], not [fresh_start, fresh_end]
+    // write_enable must not be 1 at fresh_end or a race condition can cause an unintentional write.
     output open
 );
     /*
@@ -148,8 +149,9 @@ module Square #(
             reg [7:0] ptr_x_build;
             reg [7:0] ptr_y_build;
             reg to_write_build;
+            reg write_enable_build;
             Wired to bank containing state being built.
-            write_enable = 1 here and to_write is not exposed.
+            value_output is not exposed.
         
         EXTERNAL INTERFACE: 
             input x_select
@@ -186,6 +188,7 @@ module Square #(
     reg [N-1:0] ptr_x_build;
     reg [N-1:0] ptr_y_build;
     reg to_write_build;
+    reg write_enable_build;
 
     /* ------------
         MEMORY IMPLEMENTATION
@@ -193,8 +196,8 @@ module Square #(
 
     // THESE DEFINITIONS BELONG IN THE STATE REGISTER SECTION
     // BUT MUST BE MOVED UP TO BE USED HERE
-        reg [10:0] state;
-        localparam S_FRESH = 11'b00000000010;
+        reg [11:0] state;
+        localparam S_FRESH = 12'b000000000100;
     // END
 
     assign open = (state == S_FRESH); // --------> TO EXTERNAL INTERFACE
@@ -224,7 +227,7 @@ module Square #(
     } = !swapped ? {
         mem_x_curr, mem_y_curr, mem_enable_curr, mem_to_write_curr 
     } : {
-        ptr_x_build, ptr_y_build, 1'b1, to_write_build
+        ptr_x_build, ptr_y_build, write_enable_build, to_write_build
     };
 
     // Bank 2
@@ -239,7 +242,7 @@ module Square #(
     } = swapped ? {
         mem_x_curr, mem_y_curr, mem_enable_curr, mem_to_write_curr 
     } : {
-        ptr_x_build, ptr_y_build, 1'b1, to_write_build
+        ptr_x_build, ptr_y_build, write_enable_build, to_write_build
     };
 
     assign value_output_curr = !swapped ? value_output_1 : value_output_2;
@@ -284,12 +287,12 @@ module Square #(
     /* ------------
         STATE REGISTER
         INTERFACE: 
-            reg [10:0] state;
+            reg [11:0] state;
             At a rising clock edge, contains old state.
             At falling clock edge, contains current state.
         
             reg loopback_fresh;
-            If loopback_fresh is 1, the state after commit will be fresh
+            If loopback_fresh is 1, the state after commit will be pre_fresh
             If loopback_fresh is 0, the state after commit will be n1
 
             reg reset_scheduled;
@@ -301,48 +304,53 @@ module Square #(
     ------------ */
 
     reg loopback_fresh;
-    // reg [10:0] state; --> MOVED UP TO MEMORY IMPLEMENTATION SECTION.
+    // reg [11:0] state; --> MOVED UP TO MEMORY IMPLEMENTATION SECTION.
 
     reg reset_scheduled;
 
     /*
     State diagram:
-      reset
-      -> fresh -> n1 -> n2 -> n3 -> n4 -> n5 -> n6 -> n7 -> n8 -> commit
-      -> fresh OR n1
+      reset --> fresh
+      pre-fresh -> fresh -> n1 -> n2 -> n3 -> n4 -> n5 -> n6 -> n7 -> n8 -> commit
+      commit -> pre-fresh OR n1
 
     Define a clock cycle as [rising edge, next rising edge)
     Each clock cycle, the chip will be in one state. The state controls what is done 
     in its positive and negative edge. After a clock cycle ends, the next clock cycle 
     will have a different state.
-      __      __     __    __    __    __    __    __    __    __
-    (|  |__)(|  |__)|  |__|  |__|  |__|  |__|  |__|  |__|  |__|  |__
-      reset   fresh  n1    n2    n3    n4    n5    n6    n7    n8
+      __      __      __     __    __    __    __    __    __    __    __    __   
+    (|  |__)(|  |__)(|  |__)|  |__|  |__|  |__|  |__|  |__|  |__|  |__|  |__|  |__
+      reset pre-fresh fresh  n1    n2    n3    n4    n5    n6    n7    n8    commit   
 
     State indices:
-    - reset: 0, fresh: 1
-    - n1: 2, n2: 3, n3: 4, n4: 5, n5: 6, n6: 7, n7: 8, n8: 9
-    - commit: 10
+    - reset: 0, pre-fresh: 1, fresh: 2
+    - n1: 3, n2: 4, n3: 5, n4: 6, n5: 7, n6: 8, n7: 9, n8: 10
+    - commit: 11
     
     If state[i] = 1, the current state is the state at index #i
     */
 
-    localparam S_RESET = 11'b00000000001;
-    // localparam S_FRESH = 11'b00000000010; --> MOVED UP TO MEMORY IMPLEMENTATION SECTION.
-    localparam S_N1 = 11'b00000000100;
-    localparam S_N2 = 11'b00000001000;
-    localparam S_N3 = 11'b00000010000;
-    localparam S_N4 = 11'b00000100000;
-    localparam S_N5 = 11'b00001000000;
-    localparam S_N6 = 11'b00010000000;
-    localparam S_N7 = 11'b00100000000;
-    localparam S_N8 = 11'b01000000000;
-    localparam S_COMMIT = 11'b10000000000;
+    localparam S_RESET = 12'b000000000001;
+    localparam S_PRE_FRESH = 12'b000000000010;
+    // localparam S_FRESH = 12'b000000000100; --> MOVED UP TO MEMORY IMPLEMENTATION SECTION.
+    localparam S_N1 = 12'b000000001000;
+    localparam S_N2 = 12'b000000010000;
+    localparam S_N3 = 12'b000000100000;
+    localparam S_N4 = 12'b000001000000;
+    localparam S_N5 = 12'b000010000000;
+    localparam S_N6 = 12'b000100000000;
+    localparam S_N7 = 12'b001000000000;
+    localparam S_N8 = 12'b010000000000;
+    localparam S_COMMIT = 12'b100000000000;
 
-    wire [10:0] state_after = reset_scheduled ? S_RESET : (
+    wire [11:0] state_after;
+    
+    assign state_after = reset_scheduled ? S_RESET : (
         state == S_COMMIT ? (
-            loopback_fresh ? S_FRESH : S_N1
-        ) : (state << 1)
+            loopback_fresh ? S_PRE_FRESH : S_N1
+        ) : (
+            state == S_RESET ? S_FRESH : (state << 1)
+        )
     );
 
     /* ------------
@@ -374,6 +382,7 @@ module Square #(
         reg [7:0] ptr_x_build;  v
         reg [7:0] ptr_y_build;  v
         reg to_write_build;     v
+        reg write_enable_build; v
 
         current and building banks
     
@@ -418,6 +427,11 @@ module Square #(
                 // state already initialised.
                 // reset_scheduled already initialised.
             end
+            S_PRE_FRESH: begin
+                // -------- POSEDGE FOR PRE_FRESH
+                // Pre-fresh is responsible for doing the third stage of the write
+                // before fresh.
+            end
             S_FRESH: begin
                 // -------- POSEDGE FOR FRESH
                 // The fresh state is reached once a generation is fully 
@@ -448,7 +462,10 @@ module Square #(
                 // n1 requires neighbours = 0. This is ensured by commit and reset.
 
                 case (state_after)
-                    S_N1: begin ptr_x_curr <= ptr_left; ptr_y_curr <= ptr_up; end
+                    S_N1: begin 
+                        ptr_x_curr <= ptr_left; ptr_y_curr <= ptr_up; 
+                        write_enable_build <= 1; // WRITE STAGE #3
+                    end
                     S_N2: begin ptr_x_curr <= ptr_x; ptr_y_curr <= ptr_up; end
                     S_N3: begin ptr_x_curr <= ptr_right; ptr_y_curr <= ptr_up; end
                     S_N4: begin ptr_x_curr <= ptr_left; ptr_y_curr <= ptr_y; end
@@ -462,11 +479,19 @@ module Square #(
                 // -------- POSEDGE FOR COMMIT
                 // Commit fetches the state of the currently selected cell. It commits
                 // its next state (computed based on the number of neighbours it has and 
-                // its current state) to the building bank. 
+                // its current state) to the to_write register.
                 // It also then increments the currently selected cell, and arranges for
                 // a subsequent fresh if the new selection is (0, 0) (indicating that the
                 // current generation has finished computation).
                 // It also resets the neighbour counter for the next cell.
+
+                // As enable, x_ptr, y_ptr and to_write cannot truly be switched 
+                // simultaneously. A write to the latch array must occur in the following 
+                // three stages
+                // to prevent race conditions.
+                // 1. enable = 0 (n8)
+                // 2. x_ptr, y_ptr = (x, y) (commit)
+                // 3. enable = 1 (pre-fresh / n1)
 
                 ptr_x_curr <= ptr_x; 
                 ptr_y_curr <= ptr_y;
@@ -491,6 +516,15 @@ module Square #(
                 // Initialise known default.
                 loopback_fresh <= 1'b0;
             end
+            S_PRE_FRESH: begin
+                // -------- NEGEDGE FOR PRE-FRESH
+                // Pre-fresh is responsible for completing write
+                // stage #3 to store the last cell processed in the
+                // grid, ie. the bottom right cell.
+                // Before fresh takes over.
+                // WRITE STAGE #3
+                write_enable_build <= 1;
+            end
             S_FRESH: begin
                 // -------- NEGEDGE FOR FRESH
                 // Clear the building bank.
@@ -502,10 +536,14 @@ module Square #(
             S_N5, S_N6, S_N7, S_N8: begin
                 // -------- NEGEDGE FOR N#
                 neighbours <= neighbours + value_output_curr;
+
+                if (state == S_N8)
+                    write_enable_build <= 0; // WRITE STAGE #1
             end
             S_COMMIT: begin
                 // -------- NEGEDGE FOR COMMIT
-                // Commit new state
+                // Commit new state to to_write_build
+                // WRITE STAGE #2
                 to_write_build <= next_cell_state;
                 ptr_x_build <= ptr_x;
                 ptr_y_build <= ptr_y;
