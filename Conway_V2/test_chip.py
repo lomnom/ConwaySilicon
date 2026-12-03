@@ -2,6 +2,67 @@ import cocotb
 from cocotb.triggers import Timer, RisingEdge
 from cocotb.clock import Clock
 
+async def read_square(chip, N: int = 8) -> list[list[int]]:
+    """Over N*N ns, read the entire square[x][y]."""
+    result = []
+    for x in range(N):
+        column = []
+        for y in range(N):
+            # column.append(await read_value(chip, x, y))
+            chip.x_select.value = 1 << x
+            chip.y_select.value = 1 << y
+            await Timer(1, unit="ns")
+            column.append(chip.state_output.value)
+        result.append(column)
+    return result
+
+async def write_square(chip, square: list[list[int]], N: int = 8):
+    """Over N*N + 1 ns, write the entire square[x][y]."""
+    for x in range(N):
+        for y in range(N):
+            chip.write_enable.value = 0
+            chip.x_select.value = 1 << x
+            chip.y_select.value = 1 << y
+            await Timer(1, unit="ns")
+
+            chip.to_write.value = square[x][y]
+            chip.write_enable.value = 1
+            await Timer(1, unit="ns")
+
+    chip.write_enable.value = 0
+    await Timer(1, unit="ns")
+
+def display_square(square: list[list[int]], N: int = 8):
+    """Display the given square."""
+    BORDER = '░░'
+    FULL = '██'
+    EMPTY = '  '
+    print(BORDER * (N+2))
+    for y in range(N):
+        row = BORDER
+        for x in range(N):
+            row += FULL if square[x][y] else EMPTY
+        row += BORDER
+        print(row)
+    print(BORDER * (N+2))
+
+def input_square(N: int = 8) -> list[list[int]]:
+    """Take user input for a square."""
+    square = []
+    print("Enter . for dead and x for alive")
+    for row in range(N):
+        entry = input(f"Enter row #{row} > ")
+        square.append(entry)
+    
+    result = []
+    for x in range(N):
+        column = []
+        for y in range(N):
+            column.append(1 if square[y][x] == 'x' else 0)
+        result.append(column)
+    
+    return result
+
 @cocotb.test()
 async def test_chip(chip):
     """
@@ -9,8 +70,47 @@ async def test_chip(chip):
     """
     print()
     print("Test start:3", "-"*60)
-
     print("Hi! The chip is", chip)
-    
+
+    # Clock with period 2000ns.
+    clock = Clock(chip.clock, 2000, unit="ns")
+    cocotb.start_soon(clock.start())
+
+    # Wait till 1ns after the first rising edge
+    await RisingEdge(chip.clock)
+    await Timer(1, unit="ns")
+
+    # Schedule a reset for the next clock phase & initialise inputs.
+    chip.reset.value = 1
+    chip.x_select.value = 0
+    chip.y_select.value = 0
+    chip.write_enable.value = 0
+    chip.to_write.value = 0
+
+    await Timer(1, unit="ns")
+
+    chip.reset.value = 0
+
+    await Timer(1, unit="ns")
+
+    # Allow the reset to occur over the next phase.
+    await RisingEdge(chip.clock)
+    await RisingEdge(chip.clock)
+
+    # We are now right at the rising edge of first S_FRESH. Wait one more ns.
+    await Timer(1, unit="ns")
+
+    print("We are 1ns after the rising edge of the first S_FRESH. Enter your square to be written.")
+    square = input_square()
+    print("The following square will be written:")
+    display_square(square)
+    await write_square(chip, square)
+    print()
+
+    print("Square has been written. Reading it out...")
+    square = await read_square(chip)
+    print("Readout: ")
+    display_square(square)
+
     print("Test end", "-"*60)
     print()

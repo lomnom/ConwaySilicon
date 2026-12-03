@@ -145,18 +145,21 @@ module Square #(
             Wired to the current memory bank
             write_enable = 0 here and to_write is not exposed.
 
-            If state == S_FRESH, ptr_x_curr, ptr_y_curr do not control the memory. 
-            Instead, the external inputs x_select, y_select, write_enable 
-            and to_write control it. Open being 1 corresponds to state == S_FRESH.
-            External interface: x_select, y_select, write_enable, to_write, open
-
             reg [7:0] ptr_x_build;
             reg [7:0] ptr_y_build;
             reg to_write_build;
             Wired to bank containing state being built.
             write_enable = 1 here and to_write is not exposed.
         
-        EXTERNAL INTERFACE:
+        EXTERNAL INTERFACE: 
+            input x_select
+            input y_select
+            input write_enable
+            input to_write
+            output open
+            If state == S_FRESH, ptr_x_curr, ptr_y_curr do not control the memory. 
+            Instead, the external inputs x_select, y_select, write_enable 
+            and to_write control it. Open being 1 always means state == S_FRESH.
 
     ------------ */
 
