@@ -56,7 +56,7 @@ module SquareMemory #(
 endmodule
 
 module Square #(
-    parameter N = 8,
+    parameter N = 8
 )(
     input reset,
     input clock,
@@ -71,6 +71,7 @@ module Square #(
 
     // open is set to 1 at the positive edge of state = fresh.
     // Indicates that current state can be accessed during the current clock cycle.
+    // Note that open is set to 1 during (fresh_start, n1_start], not [fresh_start, fresh_end]
     output open
 );
     /*
@@ -187,6 +188,12 @@ module Square #(
         MEMORY IMPLEMENTATION
     ------------ */
 
+    // THESE DEFINITIONS BELONG IN THE STATE REGISTER SECTION
+    // BUT MUST BE MOVED UP TO BE USED HERE
+        reg [10:0] state;
+        localparam S_FRESH = 11'b00000000010;
+    // END
+
     assign open = (state == S_FRESH); // --------> TO EXTERNAL INTERFACE
 
     // Wires which have control over the current bank
@@ -291,7 +298,7 @@ module Square #(
     ------------ */
 
     reg loopback_fresh;
-    reg [10:0] state;
+    // reg [10:0] state; --> MOVED UP TO MEMORY IMPLEMENTATION SECTION.
 
     reg reset_scheduled;
 
@@ -318,7 +325,7 @@ module Square #(
     */
 
     localparam S_RESET = 11'b00000000001;
-    localparam S_FRESH = 11'b00000000010;
+    // localparam S_FRESH = 11'b00000000010; --> MOVED UP TO MEMORY IMPLEMENTATION SECTION.
     localparam S_N1 = 11'b00000000100;
     localparam S_N2 = 11'b00000001000;
     localparam S_N3 = 11'b00000010000;
@@ -344,6 +351,7 @@ module Square #(
     is listed below. ^ means a register may only be 
     updated on a positive edge and v means a register may
     only be updated on a negative edge.
+    ie. either positive/negative edge triggered flip-flops
 
     Position:
         reg ptr_x               ^
