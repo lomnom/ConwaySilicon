@@ -119,11 +119,6 @@ async def test_chip(chip):
     print("Readout: ")
     display_square(square)
 
-    # for i in range(1000):
-    #     await RisingEdge(chip.clock)
-    #     print(f"Chip state is {chip.state_after.value}, x = {int(chip.ptr_x.value)}, y = {int(chip.ptr_y.value)}")
-    # return
-
     # Simulating four generations
     print("Simulating some generations (reaching fresh means one generation is complete.)")
     

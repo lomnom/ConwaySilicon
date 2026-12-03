@@ -77,10 +77,6 @@ module Square #(
     // Note that open is set to 1 during (fresh_start, n1_start], not [fresh_start, fresh_end]
     // write_enable must not be 1 at fresh_end or a race condition can cause an unintentional write.
     output open
-
-    , output [11:0] state_after // TODO: ADDED FOR DEBUG.
-    , output reg [N-1:0] ptr_x // TODO: ADDED FOR DEBUG.
-    , output reg [N-1:0] ptr_y // TODO: ADDED FOR DEBUG.
 );
     /*
     A square of cells of conway's game of life.
@@ -112,8 +108,8 @@ module Square #(
             right to top left.
     ------------ */
     
-    // reg [N-1:0] ptr_x; // TODO: COMMENTED FOR DEBUG.
-    // reg [N-1:0] ptr_y; // TODO: COMMENTED FOR DEBUG.
+    reg [N-1:0] ptr_x;
+    reg [N-1:0] ptr_y;
 
     // {lowest, ..., highest} and {right, ..., left}
     wire [N-1:0] ptr_up; 
@@ -350,7 +346,7 @@ module Square #(
     localparam S_N8 = 12'b010000000000;
     localparam S_COMMIT = 12'b100000000000;
 
-    // wire [11:0] state_after; // TODO: COMMENTED FOR DEBUG
+    wire [11:0] state_after;
     
     assign state_after = reset_scheduled ? S_RESET : (
         state == S_COMMIT ? (
