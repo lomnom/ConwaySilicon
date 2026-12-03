@@ -1,5 +1,8 @@
 """
 Falling sand chip.
+
+DOES NOT WORK BTW
+Attempted xpansion of fallingsand.py by hand.
 """
 
 # Gates

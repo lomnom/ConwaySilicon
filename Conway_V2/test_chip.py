@@ -120,27 +120,13 @@ async def test_chip(chip):
     display_square(square)
 
     # Simulating four generations
-    print("Simulating four generations (reaching fresh means one generation is complete.)")
+    print("Simulating some generations (reaching fresh means one generation is complete.)")
     
-    await RisingEdge(chip.open)
-    square = await read_square(chip)
-    print("Readout of generation #1: ")
-    display_square(square)
-
-    await RisingEdge(chip.open)
-    square = await read_square(chip)
-    print("Readout of generation #2: ")
-    display_square(square)
-
-    await RisingEdge(chip.open)
-    square = await read_square(chip)
-    print("Readout of generation #3: ")
-    display_square(square)
-
-    await RisingEdge(chip.open)
-    square = await read_square(chip)
-    print("Readout of generation #4: ")
-    display_square(square)
+    for i in range(32):
+        await RisingEdge(chip.open)
+        square = await read_square(chip)
+        print(f"Readout of generation #{i+1}: ")
+        display_square(square)
 
     print("Test end", "-"*60)
     print()
