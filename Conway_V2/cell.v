@@ -58,6 +58,9 @@ endmodule
 module Square #(
     parameter N = 8
 )(
+    // Throughout this chip, define a clock cycle as [rising edge, next rising edge)
+    // The first clock cycle after the negative edge of reset will be in S_RESET state,
+    // followed by a cycle of S_FRESH state.
     input reset,
     input clock,
 
@@ -74,6 +77,10 @@ module Square #(
     // Note that open is set to 1 during (fresh_start, n1_start], not [fresh_start, fresh_end]
     // write_enable must not be 1 at fresh_end or a race condition can cause an unintentional write.
     output open
+
+    , output [11:0] state_after // TODO: ADDED FOR DEBUG.
+    , output reg [N-1:0] ptr_x // TODO: ADDED FOR DEBUG.
+    , output reg [N-1:0] ptr_y // TODO: ADDED FOR DEBUG.
 );
     /*
     A square of cells of conway's game of life.
@@ -105,8 +112,8 @@ module Square #(
             right to top left.
     ------------ */
     
-    reg [N-1:0] ptr_x;
-    reg [N-1:0] ptr_y;
+    // reg [N-1:0] ptr_x; // TODO: COMMENTED FOR DEBUG.
+    // reg [N-1:0] ptr_y; // TODO: COMMENTED FOR DEBUG.
 
     // {lowest, ..., highest} and {right, ..., left}
     wire [N-1:0] ptr_up; 
@@ -343,7 +350,7 @@ module Square #(
     localparam S_N8 = 12'b010000000000;
     localparam S_COMMIT = 12'b100000000000;
 
-    wire [11:0] state_after;
+    // wire [11:0] state_after; // TODO: COMMENTED FOR DEBUG
     
     assign state_after = reset_scheduled ? S_RESET : (
         state == S_COMMIT ? (
@@ -365,8 +372,8 @@ module Square #(
     ie. either positive/negative edge triggered flip-flops
 
     Position:
-        reg ptr_x               ^
-        reg ptr_y               ^
+        reg ptr_x               v
+        reg ptr_y               v
         wire ptr_up; 
         wire ptr_down;
         wire ptr_left;
@@ -391,8 +398,8 @@ module Square #(
     
     State:
         reg [10:0] state;       ^
-        reg loopback_fresh;     v
         reg reset_scheduled;    ^
+        reg loopback_fresh;     v
 
     Next cell state computation:
         wire next_cell_state
@@ -412,10 +419,6 @@ module Square #(
                 // initialising registers & memory to
                 // a known initial state.
                 reset_scheduled <= 1'b0;
-
-                // Initialise pointer to (0, 0)
-                ptr_x <= {{(N-1){1'b0}}, 1'b1};
-                ptr_y <= {{(N-1){1'b0}}, 1'b1};
 
                 // Initialise swapped
                 swapped <= 1'b0;
@@ -512,6 +515,11 @@ module Square #(
                 ptr_x_build <= {N{1'b1}};
                 ptr_y_build <= {N{1'b1}};
                 to_write_build <= 1'b0;
+                write_enable_build <= 1'b1;
+
+                // Initialise pointer to (0, 0)
+                ptr_x <= {{(N-1){1'b0}}, 1'b1};
+                ptr_y <= {{(N-1){1'b0}}, 1'b1};
 
                 // Initialise known default.
                 loopback_fresh <= 1'b0;
