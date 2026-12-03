@@ -1,4 +1,4 @@
-make
+make MODE=normal
 
 # Clean up
 rm sim_build/cmds.f

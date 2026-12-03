@@ -465,10 +465,7 @@ module Square #(
                 // n1 requires neighbours = 0. This is ensured by commit and reset.
 
                 case (state_after)
-                    S_N1: begin 
-                        ptr_x_curr <= ptr_left; ptr_y_curr <= ptr_up; 
-                        write_enable_build <= 1; // WRITE STAGE #3
-                    end
+                    S_N1: begin ptr_x_curr <= ptr_left; ptr_y_curr <= ptr_up; end
                     S_N2: begin ptr_x_curr <= ptr_x; ptr_y_curr <= ptr_up; end
                     S_N3: begin ptr_x_curr <= ptr_right; ptr_y_curr <= ptr_up; end
                     S_N4: begin ptr_x_curr <= ptr_left; ptr_y_curr <= ptr_y; end
@@ -493,7 +490,7 @@ module Square #(
                 // three stages
                 // to prevent race conditions.
                 // 1. enable = 0 (n8)
-                // 2. x_ptr, y_ptr = (x, y) (commit)
+                // 2. x_ptr, y_ptr = (x, y) to_write = D (commit)
                 // 3. enable = 1 (pre-fresh / n1)
 
                 ptr_x_curr <= ptr_x; 
@@ -547,6 +544,8 @@ module Square #(
 
                 if (state == S_N8)
                     write_enable_build <= 0; // WRITE STAGE #1
+                else if (state == S_N1)
+                    write_enable_build <= 1; // WRITE STAGE #3
             end
             S_COMMIT: begin
                 // -------- NEGEDGE FOR COMMIT
