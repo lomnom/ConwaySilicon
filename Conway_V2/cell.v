@@ -112,7 +112,7 @@ module Square #(
 
             wire ptr_x_next;
             wire ptr_y_next;
-            Always set to the coordinates of the next cell to be selected, 
+            Always set to the coordinates of the next active cell
             moving left to right then up to down (aka. row-major order)
             and wrapping from bottom right to top left.
     ------------ */
@@ -149,8 +149,8 @@ module Square #(
 
     To do so,
     1. It looks at current_bank, extracting
-    - the current number of neighbours of the selected cell
-    - the current aliveness of the cell at
+    - the current number of neighbours of the cell
+    - the current aliveness of the cell 
     2. It then computes the aliveness of that cell in the next generation, and stores it in
        build_bank.
 
@@ -475,7 +475,7 @@ module Square #(
                 3(  ). Setting open to 1
                 */
 
-                // Requires: Currently selected cell is (0, 0), ie. the start
+                // Requires: Active cell is (0, 0), ie. the start
                 // So that the entire grid can be processed from start to finish.
                 // Ensured by commit and reset.
 
