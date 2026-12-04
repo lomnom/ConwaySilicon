@@ -70,6 +70,14 @@ def input_square(N: int = 8) -> list[list[int]]:
     
     return result
 
+states = {
+    0b00001: "reset",
+    0b00010: "prefresh",
+    0b00100: "fresh",
+    0b01000: "neighbour",
+    0b10000: "commit"
+}
+
 @cocotb.test()
 async def test_chip(chip):
     """
@@ -118,6 +126,11 @@ async def test_chip(chip):
     square = await read_square(chip)
     print("Readout: ")
     display_square(square)
+
+    # for i in range(1000):
+    #     await RisingEdge(chip.clock)
+    #     print(f"Chip state is {states[int(chip.state_after.value)]}, x = {chip.ptr_x.value}, y = {chip.ptr_y.value}, neighbour = {int(chip.neighbour.value)}")
+    # return
 
     # Simulating four generations
     print("Simulating some generations (reaching fresh means one generation is complete.)")
