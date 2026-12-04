@@ -84,7 +84,7 @@ module Square #(
     // the S_NEIGHBOUR) or a race condition can cause unintentional write(s).
     output open
 
-    , output reg [4:0] state_after // TODO: ADDED FOR DEBUG
+    , output reg [2:0] state_after // TODO: ADDED FOR DEBUG
     , output reg [N-1:0] ptr_x // TODO: ADDED FOR DEBUG
     , output reg [N-1:0] ptr_y // TODO: ADDED FOR DEBUG
     , output reg [2:0] neighbour // TODO: ADDED for debug
@@ -228,8 +228,8 @@ module Square #(
 
     // THESE DEFINITIONS BELONG IN THE STATE REGISTER SECTION
     // BUT MUST BE MOVED UP TO BE USED HERE
-        reg [4:0] state;
-        localparam S_FRESH = 5'b00100;
+        reg [3:0] state;
+        localparam S_FRESH = 3'd2;
     // END
 
     assign open = (state == S_FRESH); // --------> TO EXTERNAL INTERFACE
@@ -346,17 +346,20 @@ module Square #(
     ------------ */
 
     reg loopback_fresh;
-    // reg [4:0] state; --> MOVED UP TO MEMORY IMPLEMENTATION SECTION.
+    // reg [2:0] state; --> MOVED UP TO MEMORY IMPLEMENTATION SECTION.
 
     reg reset_scheduled;
 
     /*
     State diagram:
-      S_RESET --> S_FRESH
-      S_PRE_FRESH -> S_FRESH -> S_NEIGHBOUR
-      S_NEIGHBOUR -> S_NEIGHBOUR
-      S_NEIGHBOUR -> S_COMMIT
-      S_COMMIT -> S_PRE_FRESH or S_NEIGHBOUR
+                     +--+
+                     |  | if pause = 1
+                     |  v
+        S_RESET --> S_FRESH --> S_NEIGHBOUR --> S_COMMIT --> S_PRE_FRESH
+                    ^             |    ^                          |
+                    |             |    | x7                       |
+                    |             +----+                          |
+                    +---------------------------------------------+
 
     Define a clock cycle as [rising edge, next rising edge)
     Each clock cycle, the chip will be in one state. The state controls what is done 
@@ -367,17 +370,15 @@ module Square #(
     - S_RESET: 0, S_PRE_FRESH: 1, S_FRESH: 2
     - S_NEIGHBOUR: 3
     - S_COMMIT: 4
-    
-    If state[i] = 1, the current state is the state at index #i
     */
 
-    localparam S_RESET = 5'b00001;
-    localparam S_PRE_FRESH = 5'b00010;
-    // localparam S_FRESH = 5'b00100; --> MOVED UP TO MEMORY IMPLEMENTATION SECTION.
-    localparam S_NEIGHBOUR = 5'b01000;
-    localparam S_COMMIT = 5'b10000;
+    localparam S_RESET = 3'd0;
+    localparam S_PRE_FRESH = 3'd1;
+    // localparam S_FRESH = 3'd2; --> MOVED UP TO MEMORY IMPLEMENTATION SECTION.
+    localparam S_NEIGHBOUR = 3'd3;
+    localparam S_COMMIT = 3'd4;
 
-    // wire [11:0] state_after; // TODO: COMMENTED FOR DEBUG
+    // wire [2:0] state_after; // TODO: COMMENTED FOR DEBUG
     
     always @(*) begin
         if (reset_scheduled)
