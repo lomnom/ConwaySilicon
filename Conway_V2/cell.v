@@ -438,10 +438,12 @@ module Square #(
             reset_scheduled <= 1'b1;
         else begin case (state_after)
             S_RESET: begin
-                // -------- POSEDGE FOR RESET
-                // S_RESET is responsible for
-                // initialising uninitialised registers & memory that we need
-                // to be in a known initial state to a known initial state.
+                /* -------- POSEDGE FOR RESET
+                S_RESET is responsible for:
+                1(^v): Initialising uninitialised registers & memory that we need
+                        to be in a known initial state to a known initial state.
+                2(^ ): Clearing the reset scheduled
+                */
                 reset_scheduled <= 1'b0;
 
                 // Initialise swapped
@@ -454,18 +456,24 @@ module Square #(
                 // reg [11:0] state initialised at bottom of this always block.
             end
             S_PRE_FRESH: begin
-                // -------- POSEDGE FOR PRE_FRESH
-                // S_PRE_FRESH is responsible for doing the completing the third stage of the write
-                // for the last cell (bottom right), which S_FRESH cannot do.
+                /* -------- POSEDGE FOR PRE_FRESH
+                S_PRE_FRESH is responsible for:
+                1( v). Completing the third stage of the write for the last cell (bottom right), 
+                        which S_FRESH cannot do. (see: S_COMMIT documentation)
+                */
             end
             S_FRESH: begin
-                // -------- POSEDGE FOR FRESH
-                // S_FRESH is reached once a generation is fully 
-                // evaluated, before the next generation begins evaluating.
-                // It is responsible for swapping build_bank and current_bank,
-                // and clearing build_bank.
-                // It also gives external chips a window to alter the current 
-                // state.
+                /* -------- POSEDGE FOR FRESH
+                S_FRESH is reached once a generation is fully 
+                evaluated, before the next generation begins evaluating.
+                It also gives external chips a window to alter the current 
+                state.
+
+                It is responsible for:
+                1(^ ). Swapping build_bank and current_bank,
+                2( v). Clearing build_bank.
+                3(  ). Setting open to 1
+                */
 
                 // Requires: Currently selected cell is (0, 0), ie. the start
                 // So that the entire grid can be processed from start to finish.
@@ -477,9 +485,19 @@ module Square #(
             end
             S_N1, S_N2, S_N3, S_N4,
             S_N5, S_N6, S_N7, S_N8: begin
-                // -------- POSEDGE FOR N#
-                // Stage nX adds the aliveness of current neighbour X to the neighbour counter.
-                // n1 requires neighbours = 0. This is ensured by S_COMMIT and S_RESET.
+                /* -------- POSEDGE FOR N#
+                n1 requires neighbours = 0. This is ensured by S_COMMIT and S_RESET.
+                NX are responsible for:
+                1(^ ). Obtaining the aliveness of neighbour #X of active cell in the current 
+                        generation
+                2( v). Adding that aliveness (1 or 0) to the neighbours running counter
+                
+                N1 is also responsible for:
+                1( v). Write stage #3 (see: S_COMMIT documentation)
+                
+                N8 is also responsible for:
+                1( v). Write stage #1 (see: S_COMMIT documentation)
+                */
 
                 case (state_after)
                     S_N1: begin ptr_x_curr <= ptr_left; ptr_y_curr <= ptr_up; end
@@ -493,21 +511,21 @@ module Square #(
                 endcase
             end
             S_COMMIT: begin
-                // -------- POSEDGE FOR COMMIT
-                // S_COMMIT fetches the aliveness of the currently selected cell. It commits
-                // its aliveness for the next generation (computed based on the number of neighbours 
-                // it has and its current aliveness) to the to_write register.
-                // It also then increments the currently selected cell, and arranges for
-                // a subsequent S_FRESH if the new selection is (0, 0) (indicating that the
-                // current generation has finished computation).
-                // It also resets the neighbour counter for the next cell.
+                /* -------- POSEDGE FOR COMMIT
+                S_COMMIT is responsible for:
+                1(^ ). Fetching the current aliveness of the active cell. 
+                2( v). Committing aliveness of active cell in next generation to to_write_build
+                3( v). Moving the active cell forward.
+                4( v). Arranging for subsequent S_FRESH if generation is complete
+                5( v). Resetting neighbour running counter
+                */
 
                 // As enable, x_ptr, y_ptr and to_write cannot truly be switched 
                 // simultaneously, a write to the latch array must occur in the following 
                 // three stages to prevent race conditions.
                 // 1. enable = 0 (S_N8)
                 // 2. x_ptr, y_ptr = (x, y) to_write = D (S_COMMIT)
-                // 3. enable = 1 (S_PRE_FRESH, S_N1)
+                // 3. enable = 1 (S_PRE_FRESH or S_N1)
 
                 ptr_x_curr <= ptr_x; 
                 ptr_y_curr <= ptr_y;
@@ -548,6 +566,7 @@ module Square #(
                 ptr_x_build <= {N{1'b1}};
                 ptr_y_build <= {N{1'b1}};
                 to_write_build <= 0;
+                write_enable_build <= 1;
             end
             S_N1, S_N2, S_N3, S_N4,
             S_N5, S_N6, S_N7, S_N8: begin
