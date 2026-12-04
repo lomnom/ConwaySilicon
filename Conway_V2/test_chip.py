@@ -88,7 +88,7 @@ async def test_chip(chip):
     print("Hi! The chip is", chip)
 
     # Clock with period 2000ns.
-    clock = Clock(chip.clock, 2000, unit="ns")
+    clock = Clock(chip.clock, 8, unit="ns")
     cocotb.start_soon(clock.start())
 
     # Wait till 1ns after the first rising edge
@@ -101,6 +101,7 @@ async def test_chip(chip):
     chip.y_select.value = 0
     chip.write_enable.value = 0
     chip.to_write.value = 0
+    chip.pause.value = 1 
 
     await Timer(1, unit="ns")
 
@@ -127,6 +128,9 @@ async def test_chip(chip):
     print("Readout: ")
     display_square(square)
 
+    print("Unpausing chip.")
+    chip.pause.value = 0
+
     # for i in range(1000):
     #     await RisingEdge(chip.clock)
     #     print(f"Chip state is {states[int(chip.state_after.value)]}, x = {chip.ptr_x.value}, y = {chip.ptr_y.value}, neighbour = {int(chip.neighbour.value)}")
@@ -137,7 +141,12 @@ async def test_chip(chip):
     
     for i in range(32):
         await RisingEdge(chip.open)
+
+        chip.pause.value = 1
         square = await read_square(chip)
+        await Timer(1, unit="ns")
+        chip.pause.value = 0
+
         print(f"Readout of generation #{i+1}: ")
         display_square(square)
 

@@ -82,7 +82,10 @@ module Square #(
     // of the subsequent S_NEIGHBOUR. When 1, current grid can be accessed.
     // Note that write_enable must not be 1 at the last instant (the rising edge of 
     // the S_NEIGHBOUR) or a race condition can cause unintentional write(s).
-    output open
+    output open,
+    // if pause is 1 at the rising edge of the clock cycle right after S_FRESH,
+    // that clock cycle will also be S_FRESH -- the open period is extended.
+    input pause
 
     , output reg [2:0] state_after // TODO: ADDED FOR DEBUG
     , output reg [N-1:0] ptr_x // TODO: ADDED FOR DEBUG
@@ -393,10 +396,18 @@ module Square #(
             state_after = S_FRESH;
         else if (state == S_RESET)
             state_after = S_FRESH;
-        else if (state == S_NEIGHBOUR && neighbour == 0)
-            state_after = S_COMMIT;
-        else
-            state_after = S_NEIGHBOUR;
+        else if (state == S_NEIGHBOUR) begin
+            if (neighbour == 0)
+                state_after = S_COMMIT;
+            else 
+                state_after = S_NEIGHBOUR;
+        end
+        else if (state == S_FRESH) begin
+            if (pause) 
+                state_after = S_FRESH;
+            else 
+                state_after = S_NEIGHBOUR;
+        end
     end
 
     /* ------------
@@ -498,7 +509,11 @@ module Square #(
 
                 // Swap the building bank to become the current bank and
                 // the current bank to be the building bank.
-                swapped <= ~swapped;
+                // As S_FRESH can be extended indefinitely, the flip should only
+                // occur on the first S_FRESH clock cycle, ie. the previous state 
+                // was not S_FRESH
+                if (state != S_FRESH)
+                    swapped <= ~swapped;
             end
             S_NEIGHBOUR: begin
                 /* -------- POSEDGE FOR N#
