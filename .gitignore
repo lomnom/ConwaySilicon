@@ -1,2 +1,3 @@
 *.pyc
 flattened.v
+.DS_STORE

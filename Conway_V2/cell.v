@@ -6,7 +6,7 @@ module NextState(
     output next
 );
     /*
-    Given the number of neighbours a cell has and it's state,
+    Given the number of live neighbours a cell has and it's live/dead state,
     output the cell's state in the subsequent generation.
     */
     assign next = (
@@ -25,8 +25,8 @@ module SquareMemory #(
     output value_output
 );
     /*
-    A square matrix of D latches.
-    A cell (x, y) is always selected if x_select[x] and y_select[y] are both 1.
+    A square grid of D latches.
+    The latch at (x, y) is always selected if x_select[x] and y_select[y] are both 1.
     value_output is always the or-sum of the values of all selected latches.
     if write_enable is high, the value stored in the selected latch is always to_write.
     */
@@ -58,28 +58,34 @@ endmodule
 module Square #(
     parameter N = 8
 )(
-    // Throughout this chip, define a clock cycle as [rising edge, next rising edge)
-    // The first clock cycle after the negative edge of reset will be in S_RESET state,
-    // followed by a cycle of S_FRESH state.
+    // Throughout this chip, 
+    // define a clock cycle as [rising edge, next rising edge)
+    // S_[...] refers to a state of the finite state machine
+    // aliveness of a cell refers to the dead/alive state of a cell
+    // grid refers to a conway's game of life grid.
+
+    // After reset is asserted, the first clock cycle where reset is not asserted at
+    // the rising edge will be in S_RESET. This cycle will be followed by a cycle of S_FRESH.
     input reset,
     input clock,
 
-    // Access to the current state is allowed during the clock cycle of the fresh state.
-    // Full control is handed over to external sources via these pins.
+    // Access to the current grid is allowed from after the rising edge of S_FRESH
+    // to the rising edge of the subsequent S_N1.
+    // Full control of its bank is handed over to external sources via these pins.
     input [N-1:0] x_select,
     input [N-1:0] y_select,
     input write_enable,
     input to_write,
     output state_output,
 
-    // open is set to 1 at the positive edge of state = fresh.
-    // Indicates that current state can be accessed during the current clock cycle.
-    // Note that open is set to 1 during (fresh_start, n1_start], not [fresh_start, fresh_end]
-    // write_enable must not be 1 at fresh_end or a race condition can cause an unintentional write.
+    // open is set to 1 by the rising edge of S_FRESH and set to 0 by the rising edge
+    // of the subsequent S_N1. When 1, current grid can be accessed.
+    // Note that write_enable must not be 1 at the last instant (the rising edge of 
+    // the S_N1) or a race condition can cause unintentional write(s).
     output open
 );
     /*
-    A square of cells of conway's game of life.
+    This chip runs a grid of cells of conway's game of life.
     */
 
     /* ------------
@@ -89,23 +95,26 @@ module Square #(
             reg ptr_x
             reg ptr_y
 
-            ptr_x and ptr_y specify the current coordinate being processed.
+            ptr_x and ptr_y specify the coordinate of the active cell,
+            the cell currently having its aliveness at the next generation be
+            computed and stored.
+
             Only one bit in ptr_x is 1, and only one bit in ptr_y is 1.
-            ptr_x[x] = 1 and ptr_y[y] = 1
-            (x, y) is the current cell being processed.
+            Where ptr_x[x] = 1 and ptr_y[y] = 1,
+            (x, y) is the coordinate stored.
 
             wire ptr_up; 
             wire ptr_down;
             wire ptr_left;
             wire ptr_right;
             Always set to the y/y/x/x value for one cell up/down/left/right  
-            relative to the current pointer, wrapping across edges.
+            relative to the pointer, wrapping across edges.
 
             wire ptr_x_next;
             wire ptr_y_next;
             Always set to the coordinates of the next cell to be selected, 
-            moving left to right then up to down and wrapping from bottom 
-            right to top left.
+            moving left to right then up to down (aka. row-major order)
+            and wrapping from bottom right to top left.
     ------------ */
     
     reg [N-1:0] ptr_x;
@@ -127,13 +136,26 @@ module Square #(
     assign ptr_y_next = (ptr_x == {1'b1, {(N-1){1'b0}}} ) ? ptr_down : ptr_y;
 
     /*
-    This chip walks through every coordinate in the N by N square of cells one by one,
-    walking left to right then up to down. At each coordinate (x, y) it visits, it looks at
-    the bank containing the current state, extracting:
-    - the number of neighbours of the cell at (x, y)
-    - the state of the cell at (x, y)
-    then decides the next state of the cell at (x, y) and writes it into the bank containing 
-    the state being built.
+    There are two memory banks. At any point in time, one stores the grid for the current generation
+    (current_bank), and the other (build_bank) stores the grid for the next generation, which we aim
+    to compute.
+
+    To compute the next generation, this chip walks through every coordinate in the N by N 
+    grid of cells one by one, beginning from the top left then walking left to right then top 
+    to bottom (row-major order) till the last cell at the bottom right.
+    
+    At each coordinate, it computes and stores the aliveness of the cell at that coordinate in the 
+    next generation.
+
+    To do so,
+    1. It looks at current_bank, extracting
+    - the current number of neighbours of the selected cell
+    - the current aliveness of the cell at
+    2. It then computes the aliveness of that cell in the next generation, and stores it in
+       build_bank.
+
+    At any point in time, the cell which is currently having its aliveness in the next generation be 
+    computed is referred to as the active cell.
     */
 
     /* ------------
@@ -141,19 +163,19 @@ module Square #(
 
         INTERFACE:
             reg swapped;
-            toggle swapped to switch the current bank and bank containing state being built.
+            Toggle its value to switch current_bank and build_bank.
 
             reg [7:0] ptr_x_curr;
             reg [7:0] ptr_y_curr;
             wire value_output_curr;
-            Wired to the current memory bank
+            Wired to current_bank
             write_enable = 0 here and to_write is not exposed.
 
             reg [7:0] ptr_x_build;
             reg [7:0] ptr_y_build;
             reg to_write_build;
             reg write_enable_build;
-            Wired to bank containing state being built.
+            Wired to build_bank
             value_output is not exposed.
         
         EXTERNAL INTERFACE: 
@@ -162,21 +184,24 @@ module Square #(
             input write_enable
             input to_write
             output open
-            If state == S_FRESH, ptr_x_curr, ptr_y_curr do not control the memory. 
-            Instead, the external inputs x_select, y_select, write_enable 
-            and to_write control it. Open being 1 always means state == S_FRESH.
+            After the rising edge of S_FRESH till the rising edge of the subsequent S_N1,
+            ptr_x_curr, ptr_y_curr do not control the memory. 
+            Instead, the external inputs x_select, y_select, write_enable and to_write 
+            control it. 
+            Open is 1 after the rising edge of S_FRESH till the rising edge of the subsequent 
+            S_N1
 
     ------------ */
 
     /*
-    If swapped=0, memory_1 is the current state and memory_2 is the state being built.
-    if swapped=1, memory_2 is the current state and memory_1 is the state being built.
+    If swapped=0, memory_1 is the current_bank and memory_2 is build_bank.
+    if swapped=1, memory_2 is the current_bank and memory_1 is build_bank.
     */
     reg swapped; 
 
     /*
-    Pointers that specify the memory operation on the bank with
-    the current state & wire to support it.
+    Pointers that specify the memory operation on current_bank & the wire to 
+    get read result
     As we only need to read, write_enable is always false and we do not need to_write.
     */
     reg [N-1:0] ptr_x_curr;
@@ -184,9 +209,8 @@ module Square #(
     wire value_output_curr;
 
     /*
-    Pointers that specify the memory operation on the bank with
-    the state being built.
-    As we only need to write, write_enable is always true and we do not need value_output.
+    Pointers that specify the memory operation on the build_bank.
+    As we only need to write, we do not need value_output.
     */
     reg [N-1:0] ptr_x_build;
     reg [N-1:0] ptr_y_build;
@@ -205,7 +229,7 @@ module Square #(
 
     assign open = (state == S_FRESH); // --------> TO EXTERNAL INTERFACE
 
-    // Wires which have control over the current bank
+    // Wires which have control over the current_bank
     wire [N-1:0] mem_x_curr;
     wire [N-1:0] mem_y_curr;
     wire mem_enable_curr;
@@ -218,7 +242,7 @@ module Square #(
         ptr_x_curr, ptr_y_curr, 1'b0, 1'b0
     };
 
-    // Bank 1
+    // memory_1
     wire [N-1:0] x_select_1;
     wire [N-1:0] y_select_1; 
     wire write_enable_1;
@@ -233,7 +257,7 @@ module Square #(
         ptr_x_build, ptr_y_build, write_enable_build, to_write_build
     };
 
-    // Bank 2
+    // memory_2
     wire [N-1:0] x_select_2;
     wire [N-1:0] y_select_2; 
     wire write_enable_2;
@@ -255,11 +279,12 @@ module Square #(
         NEIGHBOUR COUNTER
         INTERFACE:
             reg [3:0] neighbours;
-            Running total of neighbours.
+            Running total of live neighbours which the active cell has in
+            the current generation.
     ------------ */
     
     /*
-    Imagine a cell X, and its 8 neighbours numbered as such: 
+    For a cell X, its 8 neighbours are numbered as such: 
     +----> x
     |1 2 3
     |4 X 5
@@ -267,11 +292,11 @@ module Square #(
     V
     y
 
-    (This numbering will be used throughout this chip.)
+    This numbering and comvention of positive-x pointing towards the right and positive y
+    pointing downwards will be used throughout this chip.
 
-    We want to count the number of neighbours X has,
-    and the accumulator stores a running total of current neighbours for the 
-    selected cell.
+    We want to count the number of neighbours the active cell has in the current
+    generation. This is done with reg [3:0] neighbours storing a running total of neighbours.
     */
 
     reg [3:0] neighbours;
@@ -280,8 +305,8 @@ module Square #(
         NEXT CELL STATE COMPUTATION
 
         wire next_cell_state;
-        Consider a cell with state value_output_curr, and
-        having a number of neighbours specified in the neighbours register..
+        Consider a cell with state wire value_output_curr, and
+        having a number of neighbours specified in the reg [3:0] neighbours.
         The next state of such a cell is always within next_cell_state.
     ------------ */
     wire next_cell_state;
@@ -291,19 +316,24 @@ module Square #(
         STATE REGISTER
         INTERFACE: 
             reg [11:0] state;
-            At a rising clock edge, contains old state.
             At falling clock edge, contains current state.
+            At a rising clock edge, contains state of the previous cycle. (YES YOU READ 
+            THAT RIGHT TAKE NOTE.)
         
             reg loopback_fresh;
-            If loopback_fresh is 1, the state after commit will be pre_fresh
-            If loopback_fresh is 0, the state after commit will be n1
+            If loopback_fresh is 1, the state after S_COMMIT will be S_PRE_FRESH
+            If loopback_fresh is 0, the state after S_COMMIT will be S_N1
 
             reg reset_scheduled;
-            If the next clock cycle state will be the reset state.
+            At the rising edge of reset, it will be set to 1.
+            If reset is high at the rising edge of clock, it will be set to 1.
+            If it is 1, the state of the next clock cycle without reset high at the rising 
+            edge will be S_RESET.
 
             wire state_after;
-            Contains the state to come after the current stored state, always 
+            Contains the state to come after the state in reg[11:0] state, always 
             calculated based on loopback_fresh, reset_scheduled and state.
+            Therefore, contains current state at rising clock edge.
     ------------ */
 
     reg loopback_fresh;
@@ -313,22 +343,19 @@ module Square #(
 
     /*
     State diagram:
-      reset --> fresh
-      pre-fresh -> fresh -> n1 -> n2 -> n3 -> n4 -> n5 -> n6 -> n7 -> n8 -> commit
-      commit -> pre-fresh OR n1
+      S_RESET --> S_FRESH
+      S_PRE_FRESH -> S_FRESH -> S_N1 -> S_N2 -> S_N3 -> S_N4 -> S_N5 -> S_N6 -> S_N7 -> S_N8 -> S_COMMIT
+      S_COMMIT -> S_PRE_FRESH or S_N1
 
     Define a clock cycle as [rising edge, next rising edge)
     Each clock cycle, the chip will be in one state. The state controls what is done 
     in its positive and negative edge. After a clock cycle ends, the next clock cycle 
     will have a different state.
-      __      __      __     __    __    __    __    __    __    __    __    __   
-    (|  |__)(|  |__)(|  |__)|  |__|  |__|  |__|  |__|  |__|  |__|  |__|  |__|  |__
-      reset pre-fresh fresh  n1    n2    n3    n4    n5    n6    n7    n8    commit   
 
     State indices:
-    - reset: 0, pre-fresh: 1, fresh: 2
-    - n1: 3, n2: 4, n3: 5, n4: 6, n5: 7, n6: 8, n7: 9, n8: 10
-    - commit: 11
+    - S_RESET: 0, S_PRE_FRESH: 1, S_FRESH: 2
+    - S_N1: 3, S_N2: 4, S_N3: 5, S_N4: 6, S_N5: 7, S_N6: 8, S_N7: 9, S_N8: 10
+    - S_COMMIT: 11
     
     If state[i] = 1, the current state is the state at index #i
     */
@@ -365,7 +392,8 @@ module Square #(
     is listed below. ^ means a register may only be 
     updated on a positive edge and v means a register may
     only be updated on a negative edge.
-    ie. either positive/negative edge triggered flip-flops
+    Due to hardware limitation where a flip-flop can only be
+    positive or negative edge triggered.
 
     Position:
         reg ptr_x               v
@@ -405,15 +433,15 @@ module Square #(
         if (reset) 
             // We want to make it such that no matter what,
             // if there is a positive edge of reset, there 
-            // is guaranteed to be one clock cycle of reset 
-            // state followed by normal execution.
+            // is guaranteed to be one clock cycle of S_RESET 
+            // followed by normal execution.
             reset_scheduled <= 1'b1;
         else begin case (state_after)
             S_RESET: begin
                 // -------- POSEDGE FOR RESET
-                // The reset state is responsible for
-                // initialising registers & memory to
-                // a known initial state.
+                // S_RESET is responsible for
+                // initialising uninitialised registers & memory that we need
+                // to be in a known initial state to a known initial state.
                 reset_scheduled <= 1'b0;
 
                 // Initialise swapped
@@ -423,20 +451,19 @@ module Square #(
                 // initialised here as fresh will clear it.
                 // It will become building bank in fresh.
 
-                // state already initialised.
-                // reset_scheduled already initialised.
+                // reg [11:0] state initialised at bottom of this always block.
             end
             S_PRE_FRESH: begin
                 // -------- POSEDGE FOR PRE_FRESH
-                // Pre-fresh is responsible for doing the third stage of the write
-                // before fresh.
+                // S_PRE_FRESH is responsible for doing the completing the third stage of the write
+                // for the last cell (bottom right), which S_FRESH cannot do.
             end
             S_FRESH: begin
                 // -------- POSEDGE FOR FRESH
-                // The fresh state is reached once a generation is fully 
+                // S_FRESH is reached once a generation is fully 
                 // evaluated, before the next generation begins evaluating.
-                // It is responsible for setting up the process of evaluating
-                // the next generation.
+                // It is responsible for swapping build_bank and current_bank,
+                // and clearing build_bank.
                 // It also gives external chips a window to alter the current 
                 // state.
 
@@ -447,18 +474,12 @@ module Square #(
                 // Swap the building bank to become the current bank and
                 // the current bank to be the building bank.
                 swapped <= ~swapped;
-
-                // After reset, the wires to current bank specify clearing
-                // on a blank bank.
-                // After commit, the wires specify reading of the cell at the
-                // previously selected coordinate. 
-                // No changes to these wires are needed.
             end
             S_N1, S_N2, S_N3, S_N4,
             S_N5, S_N6, S_N7, S_N8: begin
                 // -------- POSEDGE FOR N#
-                // Stage nX adds the state of neighbour X to the neighbour counter.
-                // n1 requires neighbours = 0. This is ensured by commit and reset.
+                // Stage nX adds the aliveness of current neighbour X to the neighbour counter.
+                // n1 requires neighbours = 0. This is ensured by S_COMMIT and S_RESET.
 
                 case (state_after)
                     S_N1: begin ptr_x_curr <= ptr_left; ptr_y_curr <= ptr_up; end
@@ -473,21 +494,20 @@ module Square #(
             end
             S_COMMIT: begin
                 // -------- POSEDGE FOR COMMIT
-                // Commit fetches the state of the currently selected cell. It commits
-                // its next state (computed based on the number of neighbours it has and 
-                // its current state) to the to_write register.
+                // S_COMMIT fetches the aliveness of the currently selected cell. It commits
+                // its aliveness for the next generation (computed based on the number of neighbours 
+                // it has and its current aliveness) to the to_write register.
                 // It also then increments the currently selected cell, and arranges for
-                // a subsequent fresh if the new selection is (0, 0) (indicating that the
+                // a subsequent S_FRESH if the new selection is (0, 0) (indicating that the
                 // current generation has finished computation).
                 // It also resets the neighbour counter for the next cell.
 
                 // As enable, x_ptr, y_ptr and to_write cannot truly be switched 
-                // simultaneously. A write to the latch array must occur in the following 
-                // three stages
-                // to prevent race conditions.
-                // 1. enable = 0 (n8)
-                // 2. x_ptr, y_ptr = (x, y) to_write = D (commit)
-                // 3. enable = 1 (pre-fresh / n1)
+                // simultaneously, a write to the latch array must occur in the following 
+                // three stages to prevent race conditions.
+                // 1. enable = 0 (S_N8)
+                // 2. x_ptr, y_ptr = (x, y) to_write = D (S_COMMIT)
+                // 3. enable = 1 (S_PRE_FRESH, S_N1)
 
                 ptr_x_curr <= ptr_x; 
                 ptr_y_curr <= ptr_y;
@@ -502,9 +522,9 @@ module Square #(
                 // Initialise neighbours
                 neighbours <= 4'b0000;
 
-                // Reset building bank
-                // It will be used as the current bank in 
-                // the fresh state.
+                // Reset build_bank
+                // It will be used as the current_bank in 
+                // S_FRESH.
                 ptr_x_build <= {N{1'b1}};
                 ptr_y_build <= {N{1'b1}};
                 to_write_build <= 1'b0;
@@ -519,10 +539,6 @@ module Square #(
             end
             S_PRE_FRESH: begin
                 // -------- NEGEDGE FOR PRE-FRESH
-                // Pre-fresh is responsible for completing write
-                // stage #3 to store the last cell processed in the
-                // grid, ie. the bottom right cell.
-                // Before fresh takes over.
                 // WRITE STAGE #3
                 write_enable_build <= 1;
             end
@@ -555,7 +571,7 @@ module Square #(
                 ptr_x <= ptr_x_next;
                 ptr_y <= ptr_y_next;
 
-                // Arrange fresh if needed
+                // Arrange for S_FRESH if needed
                 if (ptr_x_next == {{(N-1){1'b0}}, 1'b1} &&
                     ptr_y_next == {{(N-1){1'b0}}, 1'b1}) 
                     loopback_fresh <= 1;
